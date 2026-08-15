@@ -22,3 +22,5 @@ required.We'll put more content here soon.
 # Gallery
 
 ![early version](https://github.com/radix29/gossms/raw/main/demo.gif)
+
+more screenshots soon
