@@ -23,7 +23,7 @@ dialog, and while a connection is in flight it cancels the attempt.
 The 30 most recent connections are saved automatically, per
 [configuration file](https://github.com/radix29/gossms/wiki/Options-and-Terminal).
 
-![connect](https://github.com/radix29/gossms.wiki/raw/master/screenshots/01_connect.png)
+![connect](screenshots/01_connect.png)
 
 ## Server name
 

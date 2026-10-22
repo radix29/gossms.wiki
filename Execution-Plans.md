@@ -35,14 +35,14 @@ m             Missing-index details, when the banner is showing
 The visual plan renderer draws operators as nodes with arrows showing data flow,
 plus cost percentages and row estimates.
 
-![graphical plan](https://github.com/radix29/gossms.wiki/raw/master/screenshots/08_exec_plan_graph.png)
+![graphical plan](screenshots/08_exec_plan_graph.png)
 
 ### Tree-view execution plan
 
 An alternative to the graphical renderer: a collapsible tree that shows each
 operator's details in text form.
 
-![plan tree](https://github.com/radix29/gossms.wiki/raw/master/screenshots/09_exec_plan_tree.png)
+![plan tree](screenshots/09_exec_plan_tree.png)
 
 ### XML
 

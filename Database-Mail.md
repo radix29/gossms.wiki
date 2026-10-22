@@ -8,7 +8,7 @@ stops it, opens the Database Mail log, and scripts it. The node's label carries 
 state, re-read in place on refresh, and the folder is **hidden on Azure SQL Database**,
 where the service is not there to manage.
 
-![database mail](https://github.com/radix29/gossms.wiki/raw/master/screenshots/17_database_mail.png)
+![database mail](screenshots/17_database_mail.png)
 
 ## What the node shows
 

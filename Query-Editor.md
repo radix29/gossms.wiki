@@ -2,13 +2,13 @@
 
 # Query Editor
 
-![query editor](https://github.com/radix29/gossms.wiki/raw/master/screenshots/06_query_editor.png)
+![query editor](screenshots/06_query_editor.png)
 
 **Ctrl+N** opens a query panel — a SQL editor over a results area, one connected session
 each. Object Explorer is where the databases, tables and scripts come from; this is where
 they run.
 
-![multiple result sets](https://github.com/radix29/gossms.wiki/raw/master/screenshots/07_multi_results.png)
+![multiple result sets](screenshots/07_multi_results.png)
 
 ## Running
 
