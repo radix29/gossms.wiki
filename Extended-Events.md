@@ -12,7 +12,7 @@ Management, exactly as SSMS hangs it. The same screens serve both, and a session
 is shown where you would otherwise wonder which of two same-named sessions you just
 started.
 
-![extended events profiler](https://github.com/radix29/gossms/raw/main/docs/wiki/screenshots/15_xevent_profiler.png)
+![extended events profiler](https://github.com/radix29/gossms.wiki/raw/master/screenshots/15_xevent_profiler.png)
 
 ## XEvent Profiler
 

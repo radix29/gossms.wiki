@@ -39,7 +39,7 @@ the database.
 Tables carry their own sub-objects: columns, keys, constraints, indexes,
 statistics, triggers and a full-text index when it has one.
 
-![object explorer](https://github.com/radix29/gossms/raw/main/docs/wiki/screenshots/02_object_explorer.png)
+![object explorer](https://github.com/radix29/gossms.wiki/raw/master/screenshots/02_object_explorer.png)
 
 Folders load in the background and can be cancelled: expanding a node a second
 time supersedes the load still running for it rather than queueing another one.
@@ -76,7 +76,7 @@ covers, because the tree has a single selection and SSMS's multi-object delete
 cannot come from there. Rename and Move to Schema stay in the tree: neither
 means anything applied to a set.
 
-![object explorer detail](https://github.com/radix29/gossms/raw/main/docs/wiki/screenshots/04_object_explorer_detail.png)
+![object explorer detail](https://github.com/radix29/gossms.wiki/raw/master/screenshots/04_object_explorer_detail.png)
 
 ## Filters Settings...
 

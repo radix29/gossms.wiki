@@ -10,7 +10,7 @@ Where Always On is not enabled, the branch says **"Always On is not enabled on t
 instance"** as a node rather than failing the expansion: that is normal for most
 instances, and SSMS shows the folder regardless.
 
-![always on availability groups](https://github.com/radix29/gossms/raw/main/docs/wiki/screenshots/12_alway_on_AG.png)
+![always on availability groups](https://github.com/radix29/gossms.wiki/raw/master/screenshots/12_alway_on_AG.png)
 
 ## Reading it: why everything goes to the primary
 

@@ -104,8 +104,8 @@ lists the keys people reach for most and does not try to replace it.
 Sections marked *(Screenshots for this section are not captured yet.)* describe
 shipped behaviour whose capture has not landed yet — the feature is there, the
 picture is not. The captures live beside the wiki's source in the repository at
-[docs/wiki/screenshots](https://github.com/radix29/gossms/tree/main/docs/wiki/screenshots);
-a new one is a pull request against that folder plus one line in the page that
+[screenshots](https://github.com/radix29/gossms.wiki/tree/master/screenshots);
+a new one is a commit to that folder plus one line in the page that
 uses it.
 
 ## License

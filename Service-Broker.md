@@ -8,7 +8,7 @@ queues, services, routes, remote service bindings and conversation priorities.
 The folder appears **whether or not the broker is enabled on the database**, because
 every one of these objects can be created, listed and dropped either way.
 
-![service broker](https://github.com/radix29/gossms/raw/main/docs/wiki/screenshots/13_service_broker.png)
+![service broker](https://github.com/radix29/gossms.wiki/raw/master/screenshots/13_service_broker.png)
 
 ## Browsing the families
 
@@ -34,7 +34,7 @@ trip**, because the server resolves it at `ALTER` time and the queue reads back 
 user it resolved to, so the page says which of OWNER, SELF or a named user you are
 writing.
 
-![queue properties](https://github.com/radix29/gossms/raw/main/docs/wiki/screenshots/14_queue_props.png)
+![queue properties](https://github.com/radix29/gossms.wiki/raw/master/screenshots/14_queue_props.png)
 
 There is deliberately no Enable/Disable item in the tree for a queue: a queue's status
 is one row on its own Properties page, rather than the same switch living in two

@@ -9,15 +9,15 @@ scrolls rather than a web browser pane that needs one.
 The three screenshots below predate today's tab names, so treat them as a rough guide to the
 layout rather than as current captures — the tabs they show are the ones still there.
 
-![history](https://github.com/radix29/gossms/raw/main/docs/wiki/screenshots/10_act_mon_hist.png)
+![history](https://github.com/radix29/gossms.wiki/raw/master/screenshots/10_act_mon_hist.png)
 
 *History: the rolling view, with the metric panels above it.*
 
-![sample](https://github.com/radix29/gossms/raw/main/docs/wiki/screenshots/11_act_mon_sample.png)
+![sample](https://github.com/radix29/gossms.wiki/raw/master/screenshots/11_act_mon_sample.png)
 
 *Sample: the single-moment view, one panel per counter.*
 
-![tempdb](https://github.com/radix29/gossms/raw/main/docs/wiki/screenshots/11_act_mon_tempdb.png)
+![tempdb](https://github.com/radix29/gossms.wiki/raw/master/screenshots/11_act_mon_tempdb.png)
 
 *TempDB: space and the sessions holding it.*
 

@@ -8,7 +8,7 @@ value could not be read.
 **Tools ▸ Server Properties** / **Tools ▸ Database Properties**, or right-click ▸
 **Properties...** anywhere in the tree.
 
-![server properties](https://github.com/radix29/gossms/raw/main/docs/wiki/screenshots/03_server_props.png)
+![server properties](https://github.com/radix29/gossms.wiki/raw/master/screenshots/03_server_props.png)
 
 ## How every properties dialog behaves
 
@@ -74,7 +74,7 @@ writes only the rows that differ from what is already configured.
 | **Scoped Configuration** | Database scoped configuration options, as editable rows, each written only if it changed. |
 | **Extended Properties** | The database's extended properties: name, value, and the object they hang off. |
 
-![database properties](https://github.com/radix29/gossms/raw/main/docs/wiki/screenshots/05_database_props.png)
+![database properties](https://github.com/radix29/gossms.wiki/raw/master/screenshots/05_database_props.png)
 
 ## Properties of everything else
 

@@ -7,7 +7,7 @@ external resource pools. Pools and groups show live counters (active and queued
 requests, CPU used) beside their limits, and the node's label says whether the governor
 is disabled or has a reconfiguration pending.
 
-![resource governor](https://github.com/radix29/gossms/raw/main/docs/wiki/screenshots/16_resource_governor.png)
+![resource governor](https://github.com/radix29/gossms.wiki/raw/master/screenshots/16_resource_governor.png)
 
 ## What is browsable
 
