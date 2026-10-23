@@ -71,6 +71,23 @@ pins a readout of every segment. **View ▸ Object Explorer Details** opens it a
 its own panel, which is where a folder's grid lives when you want it beside the
 tree.
 
+**Click a column header to sort** a folder's grid by that column; click it again to
+reverse the order, and the header carries `▲` or `▼` to say which. From the keyboard,
+**Ctrl+Space** on a cell offers **Sort Ascending** and **Sort Descending** for its
+column. The sort reads the cells as you see them:
+
+- a cell that is a number sorts by value — `1,234`, `45%`, and sizes **across units**,
+  so `512 B`, `4.0 KB` and `1.2 MB` come out in byte order;
+- everything else sorts as text, case-insensitively, by character code rather than by
+  the server's collation (`é` sorts after `z`);
+- **blanks sort last in either direction** — an empty cell, a dash, a size still
+  reading `…` — so reversing a half-loaded column does not bring the placeholders to
+  the top. Once the sizes land, the rows re-sort.
+
+The order is the pane's, not the query's: it survives **F5** and the background fills,
+and each folder remembers its own while you move about the tree. A single object's
+Property/Value view is a record and keeps its fields' order.
+
 Delete works from the Details pane's context menu over whatever the selection
 covers, because the tree has a single selection and SSMS's multi-object delete
 cannot come from there. Rename and Move to Schema stay in the tree: neither

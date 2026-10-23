@@ -46,6 +46,8 @@ bindings that are.
 | **Ctrl+Left** / **Ctrl+Right** | Shrink / grow the explorer |
 | **Ctrl+Space** on a node | The same menu a right-click would open at it |
 | Drag a node into an editor | Inserts its qualified name (see [Object Explorer](https://github.com/radix29/gossms/wiki/Object-Explorer)) |
+| Details pane: click a column header | Sort the folder's grid by that column; click again to reverse — blanks and `…` last either way |
+| Details pane: **Ctrl+Space** on a cell | **Sort Ascending** / **Sort Descending** for its column, among the cell's menu items |
 
 ## Query editor
 
@@ -97,6 +99,8 @@ needs to be, so a schema you did not type cannot turn into `.[order details]`.
 | Wheel | Scroll down, and sideways with the horizontal wheel (**Shift+Wheel** as the alias) |
 | Click / **Ctrl+click** / **Shift+click** | Select a row / mark one more row / extend the selection |
 | Right-click | **Copy**, **Copy All**, **Copy All with Headers**, **Show Value**, plus the panel's own items under the divider |
+| Click a column header | Sort the result set by that column; click again to reverse — display only, NULLs last either way |
+| **Ctrl+Space** on a cell | The same menu from the keyboard, with **Sort Ascending** / **Sort Descending** for its column |
 | **Enter** / double-click on an error in Messages | Jump to that line in the editor |
 | **Click the status bar** | The session's message history |
 
@@ -262,6 +266,7 @@ next.
 | Double-click | Open / expand |
 | Right-click | Context menu |
 | **Ctrl+click** | Add / remove one grid row from the selection |
+| Click a column header | In Object Explorer Details and query results, sort by that column; click again to reverse. **Ctrl+Space** on a cell offers **Sort Ascending** and **Sort Descending** for its column |
 | **Shift+click** | Extend the grid selection (**Alt+click** does the same on terminals that keep `Shift` for their own text selection) |
 | Drag a splitter | Resize panels |
 | Scroll wheel | Scroll trees, grids, results and details panes — including the horizontal wheel |

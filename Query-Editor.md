@@ -44,6 +44,22 @@ of a single NULL column is written `""` too, because a truly empty line is the s
 The mode in force is a panel property, so a panel can be left pointed at a file and the next
 F5 will ask for a path — that is the mode, not a bug in the run.
 
+## Max fetch rows
+
+**Tools ▸ Options ▸ Max fetch rows** caps how many rows a panel keeps of **each result
+set**, in all three destinations — grid, text and file. `0`, the default, is unlimited.
+
+Reaching the cap **cancels the rest of the script**, later `GO` batches included: a
+script that has already returned more than you asked for is not left running to return
+more. Nothing about it is silent:
+
+- the status line under the results reads `MORE ROWS NOT FETCHED - MAX FETCH ROWS IS N`;
+- Messages names each result set that was cut ("only the first N rows were fetched") and
+  says the remaining statements and batches did not run.
+
+A run reads the cap when it starts, so changing it in Options affects the next F5, not
+one in flight.
+
 ## Results grid
 
 | | |
@@ -58,8 +74,24 @@ F5 will ask for a path — that is the mode, not a bug in the run.
 | Click | Select the row (or the cell) |
 | **Ctrl+click** | Add or remove **one** row from a marked set; any cursor move drops it |
 | **Shift+click** / **Alt+click** | Extend the selection from the anchor — `Alt` for terminals that hold `Shift` back for their own text selection |
-| Right-click | **Copy**, **Copy All**, **Copy All with Headers**, **Show Value**, plus whatever the panel adds under the divider |
+| Right-click | **Copy**, **Copy All**, **Copy All with Headers**, **Show Value**, plus whatever the panel adds under the divider — **Sort Ascending** / **Sort Descending** among them |
 | **Ctrl+Space** | The same menu, from the keyboard |
+| Click a column header | Sort the result set by that column; click again to reverse (`▲` / `▼` in the header) |
+
+### Sorting a result set
+
+A header click — or **Sort Ascending** / **Sort Descending** from the cell menu — orders
+the result set on screen by that column. Each result tab keeps its own sort, and a new
+run starts unsorted.
+
+The comparison follows the column's **declared type**: numbers by value (`decimal` and
+`money` exactly, digit for digit), `datetimeoffset` by the instant it names, and text
+case-insensitively by character code — not the column's collation, so `é` sorts after
+`z` rather than beside `e`. **NULL sorts last in either direction**, unlike `ORDER BY`.
+
+The order is **display only**: the result keeps the order the server returned it in,
+which is what **Results To Text** and a re-run show. When the order matters downstream,
+put it in the query.
 
 ## Messages
 

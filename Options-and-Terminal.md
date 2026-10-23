@@ -7,19 +7,20 @@ you think you asked for.
 
 ## Tools ▸ Options
 
-Seven settings, applied **live** — no restart, and no screen tear:
+Eight settings, applied **live** — no restart, and no screen tear:
 
 | | |
 |---|---|
-| **Color Theme** | `Dark (default)` / `Light` / `Auto (follow terminal)`. The active style is read from the palette at draw time, so switching is a palette swap and the tree repaints in place. Picked up from `NO_COLOR` (any non-empty value means dark) and `COLORFGBG` (a `…;N` whose background index is light means light) |
-| **Object Explorer Icons** | `Colour` / `Monochrome` — every glyph in one palette colour, drawn **before** state marks so `(No access)` and `(Disabled)` stay legible. A monochrome or ASCII-forced terminal would otherwise render colour glyphs as `?` |
+| **Object Explorer Icons** | `Emoji` (the default) / `Symbols` / `Portable` / `None`. Symbols uses geometric glyphs instead of emoji; Portable is Symbols with the one glyph not every font has (the column mark) replaced by a plain bullet; None draws no icons. The tree is rebuilt on OK, so the change shows at once |
+| **Color Theme** | `Dark` (the default) / `Light`. The active style is read from the palette at draw time, so switching is a palette swap and everything repaints in place |
+| **Max default cell length** | How many characters a results-grid cell shows before truncating; a column dragged wider shows more |
+| **Max characters per column (text)** | The same cap for Results To Text — SSMS's "Maximum number of characters displayed in each column" |
 | **Indent size (spaces)** | The editor's tab width, pushed into every open query panel and property sheet immediately, and used for new ones |
-| **Max default cell length** | The results grid's per-cell cap |
-| **Max characters per column (text)** | The cap for text output — the `varchar(max)` ceiling |
-| **Extended Events viewer holds (events)** | How many events the live viewer keeps, which is what bounds its memory on a chatty session |
+| **Extended Events viewer holds (events)** | How many events the live viewer keeps, which is what bounds its memory on a chatty session. A viewer takes it when it opens; open ones keep theirs |
+| **Max fetch rows (0 = unlimited)** | How many rows a query panel keeps of each result set, in grid, text and file mode alike. Reaching it **cancels the rest of the script**, later `GO` batches included, and the results status line and Messages say so — see [Query Editor](https://github.com/radix29/gossms/wiki/Query-Editor#max-fetch-rows). A run reads it when it starts |
 | **IntelliSense** | On or off for the whole feature |
 
-`OK` and `Apply` write the config; `Esc` closes without applying. The indent size is the one
+`OK` writes the config; `Cancel` or `Esc` closes without applying. The indent size is the one
 setting with a second step behind it — it lives in each editor, so the dialog pushes it into
 the panels that are already open rather than waiting for them to be recreated.
 
