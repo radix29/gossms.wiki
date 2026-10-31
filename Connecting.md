@@ -124,7 +124,7 @@ store read distinguish them.
 **File ▸ Disconnect** closes the selected connection; every query panel on it
 reconnects on demand through **Query ▸ Reconnect**, and a query panel keeps its
 session's temp tables only until its connection is lost — see
-[Query Editor](https://github.com/radix29/gossms/wiki/Query-Editor#the-session-behind-a-query-panel).
+[Query Editor](https://github.com/radix29/gossms/wiki/Query-Editor#running).
 
 ## See also
 

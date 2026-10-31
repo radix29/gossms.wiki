@@ -100,7 +100,7 @@ the starting point for a point-in-time **Restore Database…** (see
   snapshot.
 - A long write reports through the progress dialog and, if it is an export, keeps
   its destination untouched until it finishes — see
-  [Query Editor](https://github.com/radix29/gossms/wiki/Query-Editor#results).
+  [Query Editor](https://github.com/radix29/gossms/wiki/Query-Editor#where-results-go).
 
 ## See also
 

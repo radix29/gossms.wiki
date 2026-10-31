@@ -108,7 +108,7 @@ Plans** raises — see
 **Show Live Execution Plan** in Activity Monitor's Sessions or Block tab shows
 another session's running plan the same way — with the caveats about which queries
 SQL Server profiles on your version. It is on
-[Activity Monitor](https://github.com/radix29/gossms/wiki/Activity-Monitor#a-live-execution-plan-of-a-session).
+[Activity Monitor](https://github.com/radix29/gossms/wiki/Activity-Monitor#the-tabs).
 
 ## See also
 
