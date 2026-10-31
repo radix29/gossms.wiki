@@ -58,6 +58,12 @@ instructions, including what to expect on first run, are in
 | [Options and the terminal](https://github.com/radix29/gossms/wiki/Options-and-Terminal) | Tools ▸ Options, config and key files, themes and icon styles, update checks, clipboard, crash recovery, and what a terminal that swallows a key does to you. |
 | [Keys and mouse](https://github.com/radix29/gossms/wiki/Keys-and-Mouse) | The keys and gestures people ask for most, and where the complete list lives. |
 
+### The command line
+
+| | |
+|---|---|
+| [Command Line](https://github.com/radix29/gossms/wiki/Command-Line) | gossms without the UI: syntax, profiles and passwords, the six output formats, exit codes, the command groups, the safety model and audit log, and the AI agent guide. |
+
 ### Browsing and editing
 
 | | |
