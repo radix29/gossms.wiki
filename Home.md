@@ -1,10 +1,7 @@
 Welcome to the goSSMS wiki!
 
 <p align="center">
-  <img src="https://github.com/radix29/gossms/raw/main/gossms_logo.png" alt="gossms" width="720">
-</p>
-
-<p align="center">
+  <img src="https://github.com/radix29/gossms/raw/main/gossms_logo.png" alt="gossms" width="720"><br/>
   <strong>Manage SQL Server without leaving macOS or Linux</strong>
 </p>
 
@@ -19,7 +16,7 @@ Welcome to the goSSMS wiki!
 A terminal-based SQL Server Management Studio for Linux, macOS, and Windows.
 One executable — no GUI, no installer, no SQL client tools or drivers required.
 
-Current release: **v0.1.0**. See
+Current release: **v0.1.1**. See
 [RELEASE.md](https://github.com/radix29/gossms/blob/main/RELEASE.md) for what
 changed and
 [CHANGELOG.md](https://github.com/radix29/gossms/blob/main/CHANGELOG.md) for
@@ -28,8 +25,10 @@ Windows and Linux, and **Azure SQL Managed Instance**. Features unavailable on
 the connected version or engine edition are hidden or greyed with the reason,
 not left to fail at the server.
 
-**New in v0.1.0:** Windows on ARM, backup and restore safety checks, atomic
-config writes, and Results To File that no longer overwrites on a stopped run.
+**Two interfaces, one executable.** Run `gossms` with no argument and you get
+the interactive **TUI**; give it any argument and you get the **command line**
+— scriptable, JSON-answerable, built for CI, cron and AI agents. The wiki is
+organised along those two topics.
 
 Questions and feedback: [goSSMS on Discord](https://discord.gg/7YVKzB3vZ).
 Bugs and feature requests: [issues](https://github.com/radix29/gossms/issues).
@@ -48,64 +47,57 @@ silicon and Intel) are on the
 instructions, including what to expect on first run, are in
 [README.md](https://github.com/radix29/gossms/blob/main/README.md#installation).
 
-## Pages
+## The two topics
 
-### Getting connected
+<p>
+  <a href="https://github.com/radix29/gossms/wiki/TUI"><strong>TUI — the interactive interface</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/radix29/gossms/wiki/Command-Line"><strong>CLI — the command line</strong></a>
+</p>
 
-| | |
-|---|---|
-| [Connecting](https://github.com/radix29/gossms/wiki/Connecting) | The Connect dialog: saved connections, every authentication method, encryption and certificate validation, where passwords are kept. |
-| [Options and the terminal](https://github.com/radix29/gossms/wiki/Options-and-Terminal) | Tools ▸ Options, config and key files, themes and icon styles, update checks, clipboard, crash recovery, and what a terminal that swallows a key does to you. |
-| [Keys and mouse](https://github.com/radix29/gossms/wiki/Keys-and-Mouse) | The keys and gestures people ask for most, and where the complete list lives. |
+### [TUI](https://github.com/radix29/gossms/wiki/TUI)
 
-### The command line
-
-| | |
-|---|---|
-| [Command Line](https://github.com/radix29/gossms/wiki/Command-Line) | gossms without the UI: syntax, profiles and passwords, the six output formats, exit codes, the command groups, the safety model and audit log, and the AI agent guide. |
-
-### Browsing and editing
+The terminal application: Object Explorer, the query editor, result grids,
+execution plans, Activity Monitor, and the SSMS feature families. Start here
+for the pages:
 
 | | |
 |---|---|
-| [Object Explorer](https://github.com/radix29/gossms/wiki/Object-Explorer) | The tree and the Details pane: what is browsable, Filters Settings, drag-to-editor, Rename/Delete/Move to Schema, and how permissions and editions grey a menu. |
-| [Scripting](https://github.com/radix29/gossms/wiki/Scripting) | Script <Noun> as ▸ and its destinations, Script Changes in every write dialog, and the operations that only ever script. |
-| [Query Editor](https://github.com/radix29/gossms/wiki/Query-Editor) | The editor, Find and Replace, Format Document, IntelliSense, executing a batch, the result tabs, Messages, Results To File and export. |
-| [Security](https://github.com/radix29/gossms/wiki/Security) | Logins, server and database roles, users, credentials, permissions and securables, auditing, and row-level security policies. |
-| [Encryption and keys](https://github.com/radix29/gossms/wiki/Encryption-and-Keys) | Database master keys, certificates, asymmetric and symmetric keys, and the Always Encrypted key stores. |
-| [Server and database properties](https://github.com/radix29/gossms/wiki/Server-and-Database-Properties) | Every properties page, what it writes, and what a page shows when the login could not read a value. |
-| [Database tasks](https://github.com/radix29/gossms/wiki/Database-Tasks) | New Database, snapshots, attach and detach, offline and online, Shrink, backup history, and the Background Tasks view. |
-| [Backup and Restore](https://github.com/radix29/gossms/wiki/Backup-and-Restore) | The two dialogs: what each checks before it runs, and what it refuses to do at all. |
-| [SQL Server Agent](https://github.com/radix29/gossms/wiki/SQL-Server-Agent) | Jobs, steps, schedules, alerts, operators and the Agent reports. |
+| [TUI overview](https://github.com/radix29/gossms/wiki/TUI) | The interface at a glance, and every TUI page indexed by area |
+| [Connecting](https://github.com/radix29/gossms/wiki/Connecting) · [Options and the terminal](https://github.com/radix29/gossms/wiki/Options-and-Terminal) · [Keys and mouse](https://github.com/radix29/gossms/wiki/Keys-and-Mouse) | Getting connected: the Connect dialog, configuration and themes, the keyboard and mouse (**F1** is the always-current reference) |
+| [Object Explorer](https://github.com/radix29/gossms/wiki/Object-Explorer) · [Scripting](https://github.com/radix29/gossms/wiki/Scripting) · [Query Editor](https://github.com/radix29/gossms/wiki/Query-Editor) | Browsing, Script As, executing and results |
+| [Security](https://github.com/radix29/gossms/wiki/Security) · [Encryption and keys](https://github.com/radix29/gossms/wiki/Encryption-and-Keys) · [Server and database properties](https://github.com/radix29/gossms/wiki/Server-and-Database-Properties) · [Database tasks](https://github.com/radix29/gossms/wiki/Database-Tasks) · [Backup and Restore](https://github.com/radix29/gossms/wiki/Backup-and-Restore) · [SQL Server Agent](https://github.com/radix29/gossms/wiki/SQL-Server-Agent) | Management dialogs, and the operations that only ever script |
+| [Execution plans](https://github.com/radix29/gossms/wiki/Execution-Plans) · [Query Store](https://github.com/radix29/gossms/wiki/Query-Store) · [Activity Monitor](https://github.com/radix29/gossms/wiki/Activity-Monitor) · [Log File Viewer](https://github.com/radix29/gossms/wiki/Log-File-Viewer) · [Replication](https://github.com/radix29/gossms/wiki/Replication) | Diagnosing and tuning |
+| [Always On](https://github.com/radix29/gossms/wiki/Always-On) · [Service Broker](https://github.com/radix29/gossms/wiki/Service-Broker) · [Extended Events](https://github.com/radix29/gossms/wiki/Extended-Events) · [Full-Text Search](https://github.com/radix29/gossms/wiki/Full-Text-Search) · [Resource Governor](https://github.com/radix29/gossms/wiki/Resource-Governor) · [Database Mail](https://github.com/radix29/gossms/wiki/Database-Mail) · [Azure SQL Managed Instance](https://github.com/radix29/gossms/wiki/Azure-SQL-Managed-Instance) | Server features, monitored — and partly editable |
 
-### Diagnosing and tuning
+### [CLI](https://github.com/radix29/gossms/wiki/Command-Line)
 
-| | |
+`gossms <command>` — one thing done, one parseable answer, one exit code. For
+scripts, pipelines, and AI agents; safe by default and auditable above a read.
+
+| Page | |
 |---|---|
-| [Execution plans](https://github.com/radix29/gossms/wiki/Execution-Plans) | Estimated and actual plans, the graph/tree/XML views, Live Query Statistics, .sqlplan files and Compare Showplan. |
-| [Query Store](https://github.com/radix29/gossms/wiki/Query-Store) | The seven SSMS reports, the Query Store panel, forced plans and tracked queries. |
-| [Activity Monitor](https://github.com/radix29/gossms/wiki/Activity-Monitor) | The charts, the Block and Sessions tabs over sp_WhoIsActive, TempDB, a session's live plan, and the Azure instance tab. |
-| [Log File Viewer](https://github.com/radix29/gossms/wiki/Log-File-Viewer) | SQL Server and SQL Agent logs and archives, the client filter and the server-side search. |
-| [Replication](https://github.com/radix29/gossms/wiki/Replication) | Publications, subscriptions and the Replication Monitor — monitored, not configured. |
-
-### Server features
-
-| | |
-|---|---|
-| [Always On](https://github.com/radix29/gossms/wiki/Always-On) | Availability groups, the dashboards, replicas, listeners, backup preferences and read-only routing. |
-| [Service Broker](https://github.com/radix29/gossms/wiki/Service-Broker) | The seven families, and the two you can edit. |
-| [Extended Events](https://github.com/radix29/gossms/wiki/Extended-Events) | XEvent Profiler, the live/target viewer, sessions and their four pages, and merging .xel files. |
-| [Full-Text Search](https://github.com/radix29/gossms/wiki/Full-Text-Search) | Catalogs, stoplists, search property lists, and a table's full-text index and populations. |
-| [Resource Governor](https://github.com/radix29/gossms/wiki/Resource-Governor) | Pools, groups, the classifier function and the live counters beside each limit. |
-| [Database Mail](https://github.com/radix29/gossms/wiki/Database-Mail) | Status, queues, profiles and accounts, the properties sheet that replaces the wizard, and the test mail that waits for the outcome. |
-| [Azure SQL Managed Instance](https://github.com/radix29/gossms/wiki/Azure-SQL-Managed-Instance) | What works against a Managed Instance, and what the edition refuses. |
+| [Command Line](https://github.com/radix29/gossms/wiki/Command-Line) | The hub: modes, a two-minute tour, global options, exit codes, the command groups |
+| [Getting started](https://github.com/radix29/gossms/wiki/CLI-Getting-Started) | Syntax, response files, environment variables, help, profiles, connecting, passwords |
+| [Output and exit codes](https://github.com/radix29/gossms/wiki/CLI-Output-and-Exit-Codes) | The envelope, six formats, limits, `--out-file`, every exit code |
+| [AI agents](https://github.com/radix29/gossms/wiki/CLI-AI-Agents) | `agent guide` / `agent schema` / `agent context`, and how to drive gossms from an agent |
+| [Databases](https://github.com/radix29/gossms/wiki/CLI-Databases) | `db` — inventory, files, space, log usage, table sizes, options, create/drop, scoped configs |
+| [Server](https://github.com/radix29/gossms/wiki/CLI-Server) | `server` — facts, memory, volumes, error log, `sp_configure`, trace flags |
+| [Objects and scripting](https://github.com/radix29/gossms/wiki/CLI-Objects-and-Scripting) | `object` + `script` — browse, search, describe, dependencies, indexes, stats, Script As |
+| [Query and plans](https://github.com/radix29/gossms/wiki/CLI-Query-and-Plans) | `query` + `plan` — run/parse/classify T-SQL, parameters, transactions, estimated/actual/cached plans |
+| [Data](https://github.com/radix29/gossms/wiki/CLI-Data) | `data` — top, sample, count, profile, export, bulk import |
+| [Monitoring and Extended Events](https://github.com/radix29/gossms/wiki/CLI-Monitoring) | `monitor` + `xevent` — sessions, blocking, waits, top queries, Query Store, deadlocks, kill, capture |
+| [Security](https://github.com/radix29/gossms/wiki/CLI-Security) | `security` — logins, users, roles, members, effective permissions |
+| [Safety and audit](https://github.com/radix29/gossms/wiki/CLI-Safety-and-Audit) | Operation classes, `--allow` and the profile ceiling, the write layer, `--dry-run`/`--confirm`, `audit.jsonl` |
 
 ## Reading this wiki next to the app
 
-**The F1 help dialog is the keyboard reference.** It is part of the binary, so
-it is always the version you are running; the
+**The F1 help dialog is the TUI's keyboard reference.** It is part of the
+binary, so it is always the version you are running; the
 [Keys and mouse](https://github.com/radix29/gossms/wiki/Keys-and-Mouse) page
-lists the keys people reach for most and does not try to replace it.
+lists the keys people reach for most and does not try to replace it. The CLI's
+equivalents are `gossms help` and `gossms agent guide`, generated from the
+live command tree.
 
 Sections marked *(Screenshots for this section are not captured yet.)* describe
 shipped behaviour whose capture has not landed yet — the feature is there, the
@@ -113,6 +105,9 @@ picture is not. The captures live beside the wiki's source in the repository at
 `screenshots/` in the wiki repository;
 a new one is a commit to that folder plus one line in the page that
 uses it.
+
+The command line landed after v0.1.1: the CLI pages describe **main**, and
+ship with the next release.
 
 ## License
 
