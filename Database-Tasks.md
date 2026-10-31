@@ -11,7 +11,7 @@ Database… and Restore Database…. **A database** offers its own set, and the
 entries it does not have are greyed with the reason: a permission it measured, or
 an engine edition that does not implement the statement.
 
-*(Screenshots for this section are not captured yet.)*
+![new database](screenshots/20_new_database.png)
 
 ## New Database
 

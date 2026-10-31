@@ -13,7 +13,7 @@ on**, because deciding from the catalog means a second read on every expansion o
 database — and when it is off, the panel says so and the way to the setting is one menu
 item away.
 
-*(Screenshots for this section are not captured yet.)*
+![query store top resource consuming queries](screenshots/25_query_store.png)
 
 ## The seven reports
 

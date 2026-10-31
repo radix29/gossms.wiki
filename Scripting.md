@@ -74,7 +74,7 @@ Some dialogs are script-only on purpose. **Shrink ▸ Database...** and
 pages, fragments every index it touches and can run for hours, so the statement
 goes to a window for you to run or schedule.
 
-*(Screenshots for this section are not captured yet.)*
+![script table as create](screenshots/26_script_as_create.png)
 
 ## Reading a script back
 

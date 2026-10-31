@@ -9,7 +9,7 @@ Both have a **Script** button that opens the statement in a query window without
 running it, and both run behind a progress view with the bar and elapsed time while
 the server works.
 
-*(Screenshots for this section are not captured yet.)*
+![back up database](screenshots/18_backup_db.png)
 
 ## Back Up Database
 
@@ -39,6 +39,8 @@ What it refuses before starting:
 - **A snapshot or `tempdb`** — not listed, rather than offered and refused.
 
 ## Restore Database
+
+![restore database](screenshots/19_restore_db.png)
 
 Two sources, matching how people actually find the backup they mean:
 

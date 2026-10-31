@@ -10,7 +10,7 @@ no starting or stopping an Agent job — the Replication Monitor reads, and says
 The Replication folder sits at the instance root, beside Server Objects, and is
 **hidden on Azure SQL Database**, which has no replication here.
 
-*(Screenshots for this section are not captured yet.)*
+![replication](screenshots/30_replication.png)
 
 ## What the tree shows
 

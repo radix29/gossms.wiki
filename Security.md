@@ -8,7 +8,7 @@ Key material — master keys, certificates, symmetric and asymmetric keys, Alway
 Encrypted column keys — is on
 [Encryption and keys](https://github.com/radix29/gossms/wiki/Encryption-and-Keys).
 
-*(Screenshots for this section are not captured yet.)*
+![logins](screenshots/28_security_logins.png)
 
 ## Where the folders are
 

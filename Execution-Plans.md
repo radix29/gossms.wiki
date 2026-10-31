@@ -101,7 +101,7 @@ plan's right-click menu, and the same comparison is what Query Store's **Compare
 Plans** raises — see
 [Query Store](https://github.com/radix29/gossms/wiki/Query-Store).
 
-*(Screenshots for this section are not captured yet.)*
+![compare showplan](screenshots/22_plan_compare.png)
 
 ## A plan you are not running
 

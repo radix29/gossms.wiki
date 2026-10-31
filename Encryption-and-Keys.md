@@ -7,7 +7,7 @@ certificates, asymmetric and symmetric keys, and the Always Encrypted key
 stores — plus server-level cryptographic providers and the endpoint that needs a
 certificate.
 
-*(Screenshots for this section are not captured yet.)*
+![database keys](screenshots/21_encryption_keys.png)
 
 ## Where the folders are
 

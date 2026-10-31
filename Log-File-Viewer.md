@@ -11,7 +11,7 @@ Open it from a log file or a log folder in Object Explorer, from **View SQL Serv
 on the server node, or from Database Mail's menu; its two selector cells at the left of
 the toolbar point it somewhere else.
 
-*(Screenshots for this section are not captured yet.)*
+![log file viewer](screenshots/31_log_file_viewer.png)
 
 ## The two selectors and the toolbar
 

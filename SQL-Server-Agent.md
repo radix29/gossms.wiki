@@ -10,7 +10,7 @@ The subtree holds **Jobs** (User and System), **Schedules**, **Alerts**,
 The log files themselves open in the
 [Log File Viewer](https://github.com/radix29/gossms/wiki/Log-File-Viewer).
 
-*(Screenshots for this section are not captured yet.)*
+![agent jobs](screenshots/29_agent_jobs.png)
 
 ## Jobs
 

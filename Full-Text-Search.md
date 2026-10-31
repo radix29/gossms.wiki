@@ -10,7 +10,7 @@ Where the full-text feature is not installed on the instance, the three folders 
 single "not installed" row in their place instead of an empty folder, so you are not
 left guessing whether the objects are missing or the component is.
 
-*(Screenshots for this section are not captured yet.)*
+![full text catalogs](screenshots/23_fulltext_catalogs.png)
 
 ## Catalogs
 
@@ -44,6 +44,8 @@ its next full population** — and that changing a stoplist or property list on 
 your queries change.
 
 ## A table's full-text index
+
+![define full-text index](screenshots/24_define_fulltext.png)
 
 Under the table's own sub-objects, and driven from the table's **Full-Text index**
 cascade:
