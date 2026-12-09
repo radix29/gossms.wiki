@@ -21,7 +21,7 @@ Every `query` and `plan` command takes its script from **exactly one** of:
 | Option | Alias | |
 |---|---|---|
 | `--sql <text>` | `-Q` | Inline T-SQL — fine for one line |
-| `--file <path>` | `-i` | A file; `-` reads **stdin**. UTF-8 (BOM dropped) or UTF-16 with a BOM |
+| `--file <path>` | `-i` | A file; `-` reads **stdin**. UTF-8, UTF-16, or UTF-32 with a BOM (the BOM is dropped) |
 | `--sql-base64 <b64>` | | Base64 of the UTF-8 text, padded or not |
 
 None, or more than one, is `USAGE_ERROR`; so are an unreadable file, text that
@@ -63,7 +63,7 @@ PRINTs as messages, and the header carries `ROWS_AFFECTED`.
 | `--transaction <auto\|commit\|rollback>` | Wrap the whole script in one transaction (below) |
 | `--max-rows-affected <n>` | Commit only if at most n rows change (below) |
 | `--continue-on-error` | Send every batch even after one fails (default stops after the first failing batch, warning naming how many were sent; exit 10 `PARTIAL` when some succeeded) |
-| `--timeout <sec>` | How long the script may run (default 60, `0` none). Past it: `TIMEOUT` (exit 6). `--connect-timeout` bounds the connect |
+| `--timeout <sec>` | How long the script may run (default 60; `0` to `2147483647`, where `0` means no limit). Past it: `TIMEOUT` (exit 6). `--connect-timeout` bounds the connect |
 | `--statistics <io,time>` | `SET STATISTICS IO`/`TIME ON`; their output is in `messages` |
 | `--param <name>=<value>:<type>` | Typed `sp_executesql` parameters (below); repeatable |
 
@@ -108,7 +108,23 @@ gossms query run -p dev --file by-id.sql \
 - The value is sent as a Unicode string literal and the server converts it to
   the declared type; a value that does not convert is `SQL_ERROR` (Msg 8114).
   `binary`/`varbinary` take `0x…` hex. There is no NULL value — write `NULL`
-  in the script.
+  in the script. `bit` is only `0`, `1`, `true`, or `false` (any case), and
+  `money`/`smallmoney` reject grouping commas, currency symbols, more than
+  four non-zero fractional digits, and values outside their range rather than
+  quietly reinterpreting or rounding them.
+- Date and time values are strictly ISO 8601: `date`, `datetime`,
+  `smalldatetime`, `datetime2`, and `datetimeoffset` use `YYYY-MM-DD` with an
+  optional `T`/space time; `datetimeoffset` has a `Z` or `±hh:mm` offset.
+  `date` cannot take a time. `time` is a 24-hour `hh:mm[:ss[.fffffff]]`, not a
+  date or `10:00 PM`. A nonexistent date/time is a usage error, avoiding a
+  login's language or DATEFORMAT changing the meaning.
+- Before connecting, gossms refuses a blank value where SQL Server would turn
+  it into `0` or `1900-01-01`; values longer than the declared type; binary
+  values too wide; decimals/numerics with too many significant fractional or
+  integral digits; and a non-GUID `uniqueidentifier`. Trailing zeroes do not
+  consume decimal scale. After connecting, non-ASCII `char`/`varchar` values
+  are checked in the session database's code page, including their encoded
+  byte length, so a character cannot silently become `?` or be truncated.
 - The script must be **one batch, sent once** (no `GO`): inside it, as in any
   dynamic SQL, `USE`/`SET` last only until it ends and a `#temp` it creates is
   gone afterwards. An error inside it still names its script line.
@@ -132,16 +148,33 @@ it ended:
 
 - The check refuses (exit 7) a script that controls transactions itself
   (`BEGIN TRAN`, `COMMIT`, `ROLLBACK`, `SAVE TRAN`, `SET
-  IMPLICIT_TRANSACTIONS ON`) or holds a statement SQL Server refuses inside a
-  transaction (`ALTER DATABASE`, `BACKUP`, `RESTORE`, …).
+  IMPLICIT_TRANSACTIONS ON`, or `SET ANSI_DEFAULTS ON`, which enables it) or
+  holds a statement SQL Server refuses inside a transaction: database create,
+  alter or drop; FULLTEXT; BACKUP, RESTORE, RECONFIGURE, KILL, DBCC shrink,
+  event-session create/alter/drop, and resumable index operations (including
+  `ALTER INDEX … RESUME`/`PAUSE`/`ABORT` and `RESUMABLE = ON`).
 - **The guarantee covers the script's own statements, not procedure bodies**:
   a procedure's `COMMIT` ends the wrapper and commits what came before it.
+- **Sequences and identity values do not roll back.** `NEXT VALUE FOR` is
+  called out with a `sequence-advance` warning: a rolled-back run still loses
+  those sequence numbers. An INSERT can similarly advance an IDENTITY or a
+  sequence used as a default; the rows roll back, the numerical gap does not.
 - **`--max-rows-affected n`** commits only while the server's counts stay at
   or under `n`; over it: rolled back, `BLOCKED`, exit 7. It can only trust
   what the server counts, so it refuses (exit 7, before connecting) a script
   with `SET NOCOUNT ON`, dynamic SQL, a procedure call off the read allow-list,
-  or an `OUTPUT` clause. Triggers' counts are included — it over-counts rather
-  than under-counts.
+  an `OUTPUT` clause, `RECEIVE`, `WRITETEXT`, `UPDATETEXT`, `TRUNCATE TABLE`,
+  permanent-table `DROP TABLE`, or `ALTER TABLE … SWITCH`, `DROP COLUMN`, or
+  `ALTER COLUMN`: those operations are uncounted or can rewrite any number of
+  rows. Temporary tables are exempt.
+- Before it sends DML, the limit guard inspects each target for enabled DML
+  triggers, cascading/SET NULL/SET DEFAULT foreign keys, and graph-edge `ON
+  DELETE CASCADE` constraints. It fails closed for views, linked servers,
+  unknown/unreadable tables, CTE/derived-table/rowset targets, or a target
+  alias whose case only matches under a case-sensitive collation. It also
+  refuses when metadata visibility cannot prove no incoming cascade exists.
+  Use `--transaction rollback` first and inspect the affected child tables
+  when a countable limit cannot safely be established.
 
 The full rehearsal ladder for a change (from the agent guide's *Make a safe
 data fix*):
@@ -214,8 +247,8 @@ in the database (Msg 262 → exit 9, hint naming the grant).
 
 | Set | |
 |---|---|
-| `statements` | One per statement: `n`, `type`, `cost` (estimated subtree cost), `est_rows`, `dop`, `grant_kb`, `warnings`, `text` (one line, cut to 200) — plus the actual columns, NULL here |
-| `operators` | The `--top` (default 10, `0` all) operators with the highest **own** estimated cost across all statements — the plan viewer's ranking: `stmt`, `node`, `physical`, `logical`, `object`, `cost_pct` (share of its statement), `est_rows`, `parallel`, `mode`, `warnings`, `misestimate` (actual > 10× estimate, either way; needs an actual plan) |
+| `statements` | One per statement: `n`, `type`, `cost` (estimated subtree cost), `est_rows`, `dop`, `grant_kb`, `warnings`, `text` (one line, cut to 200), `actual_rows`, `elapsed_ms`, and `cpu_ms` (the actual fields are NULL for an estimate) |
+| `operators` | The `--top` (default `0`, retaining **all**) operators with the highest **own** estimated cost across all statements: `stmt`, `node`, `physical`, `logical`, `object`, `cost_pct` (share of its statement), `est_rows`, `parallel`, `mode`, `warnings`, `actual_rows`, `elapsed_ms`, and `misestimate` (actual > 10× estimate, either way; actual fields are NULL for an estimate) |
 | `missing_indexes` | `stmt`, `impact`, `database`, `table`, `equality`, `inequality`, `include`, `create_statement` — the plan viewer's one-line `CREATE NONCLUSTERED INDEX`, **to review, not to run as given** |
 | `warnings` | `stmt`, `node`, `operator`, `warning` (both NULL for a statement's own warning) |
 

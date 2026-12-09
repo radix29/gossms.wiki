@@ -44,6 +44,15 @@ of a single NULL column is written `""` too, because a truly empty line is the s
 The mode in force is a panel property, so a panel can be left pointed at a file and the next
 F5 will ask for a path — that is the mode, not a bug in the run.
 
+### Export Results
+
+**File ▸ Export Results** writes the result tabs already on screen, without
+re-running the query. The grid/corner context menu offers the same command.
+Choose CSV, TSV, JSON, or XML; the exporter preserves all result sets in the
+chosen format. The **Neutralize spreadsheet formulas on export** option makes
+CSV/TSV cells which spreadsheets could execute inert — useful for untrusted
+data, but not for a byte-for-byte data round trip.
+
 ## Max fetch rows
 
 **Tools ▸ Options ▸ Max fetch rows** caps how many rows a panel keeps of **each result
@@ -78,6 +87,12 @@ one in flight.
 | **Ctrl+Space** | The same menu, from the keyboard |
 | Click a column header | Sort the result set by that column; click again to reverse (`▲` / `▼` in the header) |
 
+**Show Value** opens the Picture Viewer instead when a binary cell contains a
+PNG, JPEG, GIF, BMP, TIFF, or WebP image. It can also open an image from
+**File ▸ Open**. The viewer supports fit, zoom and pan; a sextant/ASCII
+rendering toggle; brightness and contrast; and **Ctrl+S** saves the original
+image bytes, not a screen rendering.
+
 ### Sorting a result set
 
 A header click — or **Sort Ascending** / **Sort Descending** from the cell menu — orders
@@ -99,6 +114,9 @@ Errors arrive in the server's own rendering — `Msg 208, Level 16, State 1, Lin
 **Enter** or **double-click on an error line goes to that line** in the editor.
 
 Click the **status bar** at any time for the message history of the session.
+Right-click clipboard menus are available in read-only text surfaces too,
+including Messages, Results To Text, Plan XML, and the Log Viewer filter, as
+well as dialog text fields.
 
 ## Editing
 
@@ -122,11 +140,16 @@ filter box, and this.
 | **Ctrl+/** | Comment / uncomment (both the modern and the legacy terminal encoding of that chord are accepted) |
 | **Ctrl+Shift+U** / **Ctrl+U** | Uppercase / lowercase the selection |
 | **Ctrl+F**, **F3** / **Shift+F3** | Find, next, previous; Replace… is in the Edit menu |
+| **Ctrl+F3** | Find the word at the cursor |
 | **Alt+Z** | Word wrap on/off — display only, the text is untouched |
 
 Selecting a word with a double-click, or a line with a triple-, is standard; so is dragging
 with the mouse. A double-click counts at the same speed everywhere in the app, at the interval
 DataGrid uses, so an editor and a grid do not disagree about what "double" means.
+
+Find and Replace follows the active editor scope rather than a stale panel:
+opening it from a selection, an editor, or another text surface makes that
+scope explicit before a replacement is applied.
 
 ## IntelliSense
 
@@ -166,12 +189,22 @@ IntelliSense Cache** (`Ctrl+R`) reloads it after a `CREATE TABLE` you just ran.
 
 `Tools ▸ Options` has an on/off switch for the whole feature.
 
+Completion and highlighting also cover current SQL syntax: `GRANT`, `DENY`,
+`REVOKE`, `QUALIFY`, `OVER`, `OPENROWSET(BULK)`, user-defined types, and
+DDL/DML positions where an identifier is expected. Fabric T-SQL adds its
+FROM-first form, named `WINDOW` clauses, Fabric AI functions, and Query
+Insights objects; see [Fabric Data
+Warehouse](https://github.com/radix29/gossms/wiki/Fabric-Data-Warehouse).
+
 ## Format Document
 
 **Alt+Shift+F** (or **Alt+F**, or Edit ▸ Format Document) pretty-prints the text in the
 document's own language — **SQL, XML or JSON** — over the **selection's lines, or the whole
 buffer** with nothing selected. **One Ctrl+Z undoes it**, because a reformat that eats an
 afternoon of work should never have been a two-way decision.
+
+**Tools ▸ Options ▸ SQL format style** chooses **Standard** or **Lowercase**
+SQL keywords. The Format Document submenu reflects that choice.
 
 Small documents are formatted on the UI goroutine; above 256 KB the work moves off it, with a
 `Formatting…` flash, because a 5 MB script cost 1.7 seconds of every key and redraw at the

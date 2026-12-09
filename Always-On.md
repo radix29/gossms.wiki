@@ -75,6 +75,12 @@ seeding concerns — so they live on the Object Explorer menu.
 **A group allows exactly one listener** — the dialog checks first and names the existing
 one rather than letting SQL Server answer error 19477.
 
+**New Database Mirroring Endpoint…** creates the endpoint needed by mirroring
+or availability-group transport. When instances use certificates, the dialog
+can exchange the public certificate material with the peer over its existing
+TDS connection; there is no manual copy-to-a-file step. Only public material
+is exchanged — private keys stay on their owning instance.
+
 Two facts that turn "it ran without error" into "it did nothing", both stated in the
 dialogs that need them:
 

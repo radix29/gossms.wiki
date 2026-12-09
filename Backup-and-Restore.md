@@ -17,7 +17,7 @@ the server works.
 |---|---|
 | **Database** | Only databases a backup of this kind can be taken from. Snapshots and `tempdb` are not offered, because `BACKUP DATABASE` refuses them. |
 | **Backup Type** | Full, differential and log. A type the database cannot take is greyed **with the reason**: a log backup on a `SIMPLE` database, or a log or differential backup of a database with no full backup yet to hang the chain on. The choice follows the database, so switching databases re-checks it. |
-| **Name / destination file** | A default named for the database, the type and the moment — `<db>_FULL_<yyyymmdd_hhmmss>.bak`, `_DIFF_…​.bak`, `_LOG_…​.trn` — unique to the second, so two backups taken back to back do not collide. |
+| **Name / destination file** | A default named for the database, the type and the moment — `<db>_FULL_<yyyymmdd_hhmmss>.bak`, `_DIFF_…​.bak`, `_LOG_…​.trn` — unique to the second, so two backups taken back to back do not collide. Database names are sanitised for a filesystem path, so a legal SQL name cannot create an invalid or traversal-like filename. |
 | **Destination** | A file or backup device on the server, or an Azure blob URL. **Browse** lists the *server's* filesystem — which is why it is switched off for a URL destination, where there is no filesystem to browse. |
 | **Copy-only backup** | Takes the backup without breaking the differential or log chain. |
 | **Compression** | Three choices — server default, compress, do not compress — because a checkbox cannot tell "server default" from "do not compress", and on a server whose `backup compression default` is 1, unticking it still compressed. Pinned off on Express and Web, which refuse `WITH COMPRESSION`. |
@@ -54,10 +54,15 @@ Two sources, matching how people actually find the backup they mean:
 the media, which set is which position, what type it is, and the database and file
 list it carries. From there:
 
-- **Recovery Options: WITH RECOVERY** or **WITH NORECOVERY** — leave it in a
-  restoring state for the next log backup, or bring it up. A database already
-  sitting in `RESTORING` is offered the forward step only, because `ONLINE` on it is
-  `Msg 5052`.
+- **Recovery Options: WITH RECOVERY**, **WITH NORECOVERY**, or **WITH STANDBY** —
+  leave it restoring for the next log backup, bring it up, or make it readable
+  between log restores. The **Standby file:** field names the undo file, defaulting to
+  `ROLLBACK_UNDO_<target>.BAK`; its target-derived name is sanitised like a
+  backup filename. A database already sitting in `RESTORING` is offered the
+  forward step only, because `ONLINE` on it is `Msg 5052`.
+- **Point in time (STOPAT)** — for a log-restore chain, specify the instant to
+  recover to. The dialog validates that it is a valid restore option for the
+  selected backup set rather than waiting for a late server error.
 - **Replace existing database (WITH REPLACE)** — restore over a database that is not
   the one the backup was taken from, or under a name it already has.
 - **Verify backup before restore** — on by default: `RESTORE VERIFYONLY` first.

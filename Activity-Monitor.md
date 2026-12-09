@@ -31,6 +31,7 @@ layout rather than as current captures — the tabs they show are the ones still
 | **Sessions** | A live grid of requests, from the same `sysprocesses`/DMV reading SSMS's "Running Processes" is built on |
 | **Block** | The blocking view: the same rows narrowed to the ones a lock is being held against |
 | **Instance** | **Azure only.** A Managed Instance's limits and usage, from `sys.server_resource_stats`, `sys.dm_instance_resource_governance` and `sys.dm_os_job_object` |
+| **Pool Activity / Warehouse Activity** | **Fabric Data Warehouse only.** Pool capacity and Query Insights workload history; see [Fabric Data Warehouse](https://github.com/radix29/gossms/wiki/Fabric-Data-Warehouse). |
 
 `Instance` is withheld when the connection is not an Azure engine edition, because those
 views do not exist elsewhere and a tab that could only error is not a tab. The Instance
@@ -50,6 +51,10 @@ a toolbar selector; **`+`** and **`-`** step it on a canvas tab.
 screen holds and the server is no longer being asked, which is what you want from a panel
 you left open on a busy box. **`r`** refreshes one read once, on the grid tabs.
 
+The shared header keeps the context visible and uses a compact **Refresh**
+button. Dragged grid-column widths are preserved across refreshes, so checking
+one long program or query text does not become a repeated resize exercise.
+
 ## Keys
 
 | | |
@@ -58,6 +63,8 @@ you left open on a busy box. **`r`** refreshes one read once, on the grid tabs.
 | **`p`** | Pause / resume the feed (canvas tabs) |
 | **`+`** / **`-`** | Faster / slower refresh (canvas tabs) |
 | **`r`** | Refresh once (the Sessions and Block grids) |
+| **`S`** | On Sessions, include all sleeping sessions |
+| **`A`** | On Sessions, show the `additional_info` column |
 | Arrows | Scroll the canvas — left/right by a horizontal step |
 | **PgUp** / **PgDn** | One page, with a row of overlap so a line is never read twice |
 | **Home** / **End** | Top-left / bottom-right of the scrollable area |
@@ -86,6 +93,10 @@ plan cache or request DMV, and a **tooltip** on a row gives the whole text and t
 identifiers you would otherwise have to widen columns for. One bound guards the run: these
 reads cross-apply SQL text per row and can be slow on a busy server, so a run that has not
 finished is bounded rather than left to block the panel.
+
+Right-click a running Sessions row for **Show Live Execution Plan** or **Kill
+Process**. The latter follows the normal confirmation workflow; the former is
+available only where the connection and request support live-plan collection.
 
 ## See also
 

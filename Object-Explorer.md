@@ -44,6 +44,19 @@ statistics, triggers and a full-text index when it has one.
 Folders load in the background and can be cancelled: expanding a node a second
 time supersedes the load still running for it rather than queueing another one.
 
+The connected database is highlighted in the tree — bold, and yellow in the
+Dark theme — so it is clear where a new query runs. Right-click another
+database and choose **Use Database** to make it active for new query panels.
+That command is unavailable on database-scoped engines such as Azure SQL
+Database. A saved connection's root is labelled **`Profile (server)`**; objects
+SQL Server reports disabled are visibly dimmed rather than silently omitted.
+
+The tree is also edition-aware. Azure SQL Database is detected from
+`EngineEdition` (not a product-name guess), and unavailable server features
+are hidden. A Microsoft Fabric Data Warehouse has its own smaller compatible
+tree; see [Fabric Data
+Warehouse](https://github.com/radix29/gossms/wiki/Fabric-Data-Warehouse).
+
 ## Keys and mouse
 
 | | |
@@ -52,6 +65,7 @@ time supersedes the load still running for it rather than queueing another one.
 | **Enter** or **+** | Expand (Enter on a leaf opens its Properties) |
 | **−** or **Backspace** | Collapse |
 | **F5** | Refresh the selected node |
+| **Alt+G** | Toggle **Group by Schema** for the current compatible folder |
 | Right-click, **Shift+F10**, the Menu key, **Ctrl+Space** | Context menu |
 | **Ctrl+Left** / **Ctrl+Right** | Shrink / grow the explorer |
 | Scroll wheel | Scroll the tree |
@@ -60,6 +74,18 @@ time supersedes the load still running for it rather than queueing another one.
 The drag is armed by a press and only starts once the pointer has moved a few
 cells, so a slow click stays a click; what lands in the editor is the quoted,
 schema-qualified name, so a name with a space or a keyword arrives correct.
+
+Use the title-bar **`[x]`** to hide Object Explorer and reclaim the screen;
+restore it through **View ▸ Object Explorer**. **Group by Schema** is available
+from View and the title-bar button (whose tooltip names it) for Tables, Views,
+Synonyms, Stored Procedures, Functions, Sequences, Types, and the Details
+grid. It changes the tree grouping, not names or permissions.
+
+Options choose the tree style: classic **`[+]`** markers or **lines**. The
+`mc` and `mc - retro` themes use Midnight Commander-inspired presentation:
+folders carry `/` prefixes, property/size values use orange emphasis, `/..`
+is the Details parent row, outer grid edges are hidden, and a stopped event
+session ends with `(Stopped)`.
 
 ## The Details pane
 
@@ -70,6 +96,14 @@ databases, state, recovery model and size with a disk-usage strip whose click
 pins a readout of every segment. **View ▸ Object Explorer Details** opens it as
 its own panel, which is where a folder's grid lives when you want it beside the
 tree.
+
+Most folder grids use catalog-backed columns rather than a minimal name-only
+list. Table and View Details are composite panels: their summary, columns,
+keys/indexes or dependencies stay together where they are useful. Procedures,
+functions, and DML/database/server triggers use a full-panel, read-only module
+definition rather than a clipped Property/Value cell. Press **Enter** or
+double-click a Details row to navigate into its object; **Alt+Up**, **Alt+Down**
+and the `/..` parent row navigate back through the Details history.
 
 **Click a column header to sort** a folder's grid by that column; click it again to
 reverse the order, and the header carries `▲` or `▼` to say which. From the keyboard,
@@ -124,6 +158,12 @@ refuses to drop or rename them: `dbo`, `guest`, `sys`, `INFORMATION_SCHEMA`, the
 fixed roles, `public`. Two deliberate exceptions keep their entries — `sa` really
 can be renamed (a documented hardening step), and the vestigial `db_*` schemas
 really can be dropped — so goSSMS does not grey a thing you are allowed to do.
+
+Recent object actions include **New Schema**, **New Sequence**, and **New
+Synonym**; DML triggers can be **Enabled** or **Disabled** from their context
+menu. Indexes offer **Rebuild...**, **Reorganize...**, and **Disable...**.
+Statistics creation and properties expose `AUTO_DROP` and
+`PERSIST_SAMPLE_PERCENT` when the engine supports them.
 
 ## View Dependencies
 

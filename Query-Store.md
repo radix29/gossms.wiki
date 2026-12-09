@@ -58,6 +58,12 @@ Toolbar        Refresh, Force Plan, Unforce Plan, Show Plan, Script,
 Ctrl+Left      Open the plan under the cursor, from the tree
 ```
 
+**Query Wait Statistics** has its own drill-down. Select a wait category (or
+the **All categories** row) and press **Enter** or double-click to see the
+queries behind it. **Esc** or **Backspace** returns to the category list. The
+Details pane follows that navigation too, and falls back to the normal
+seven-report list when a report-specific view is not available.
+
 The chart draws a **line for each plan** when a query has more than one (coloured plan A,
 plan B…) with the aggregate line over them, so the moment the plan flipped is on the
 screen rather than something you infer from a table. **Plot History** switches the series

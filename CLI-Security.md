@@ -6,10 +6,12 @@
 The `security` group reads the server's principals and their permissions:
 logins, the connection database's users (with the orphan check), server and
 database roles, a role's members, and what a principal may actually do — the
-explicit grants, or the effective answer with roles and DENY resolved. All
-five commands are reads: they change nothing, and never need `--allow`. (The
-TUI is where principals are **created and edited**: see
-[Security in the TUI](https://github.com/radix29/gossms/wiki/Security).)
+explicit grants, or the effective answer with roles and DENY resolved. It can
+also grant, deny, revoke, and manage role membership. The five listing and
+inspection commands are reads; the five change commands are `admin`, need
+`--allow admin`, and support `--dry-run`. (The TUI is where principals are
+**created and edited**: see [Security in the
+TUI](https://github.com/radix29/gossms/wiki/Security).)
 
 ```bash
 gossms security logins list -p prod-ro
@@ -125,6 +127,54 @@ database**. The record: `principal`, `principalType`, `scope`, `mode`
 - A **role** given as the principal is exit 2 (SQL Server cannot impersonate a
   role); no IMPERSONATE permission (Msg 15517/15406) is `PERMISSION_DENIED`,
   exit 9.
+- An **application role** resolves in explicit mode just like a database
+  principal. It cannot be impersonated, so `security permissions <app-role>
+  --effective` is also `USAGE_ERROR` (exit 2), before connecting.
+
+## Changing permissions and role membership
+
+Every command in this section is `admin`, is audited, and takes `--dry-run`.
+It has no `--confirm`: use a dry run to review its exact T-SQL first.
+
+```bash
+# preview a database permission, then apply it
+gossms security grant SELECT --on SCHEMA::Sales --to app_reader \
+  -p dev --allow admin --dry-run
+gossms security grant SELECT,INSERT --on Sales.Customer --to app_writer \
+  -p dev -d AdventureWorks --allow admin
+
+# a server permission, then database and server role membership
+gossms security deny DELETE --on dbo.Orders --to app_writer -p dev --allow admin
+gossms security role add-member db_datareader app_reader -p dev --allow admin
+gossms security role add-member sysadmin etl_login --scope server \
+  -p dev --allow admin
+```
+
+| Command | Action |
+|---|---|
+| `security grant <permission> --on <securable> --to <principal>` | Grants one or comma-separated permissions. `--columns` limits a table/view permission to named columns. |
+| `security deny <permission> --on <securable> --to <principal>` | Denies permissions; accepts `--columns` and `--cascade`. |
+| `security revoke <permission> --on <securable> --from <principal>` | Removes a grant or deny; accepts `--columns`, `--cascade`, and `--grant-option-only`. |
+| `security role add-member <role> <member>` | Adds a database-role member; use `--scope server` for a server role. |
+| `security role remove-member <role> <member>` | Removes membership in the requested database or server scope. |
+
+The permission name is validated against the securable class before anything
+is sent. `--on SERVER` targets a server principal; otherwise a principal is a
+database user, role, or application role. Names not visible to the caller are
+`NOT_FOUND` (exit 8), following SQL Server metadata visibility. Multiple
+comma-separated permissions run in order; if one fails after another has
+succeeded, the result warns which change remains. The response reads the
+permissions or membership back. SQL Server can accept a statement involving
+`sa`, `dbo`, an owner, or the caller itself without recording an entry; that
+is reported as a warning.
+
+Granting needs CONTROL on the securable, that permission WITH GRANT OPTION,
+or an applicable security-admin privilege. Role membership needs `ALTER ANY
+ROLE` (or `db_owner` for a fixed database role); server-scope operations have
+their equivalent server requirements. SQL Server's refusal is
+`PERMISSION_DENIED` (exit 9), and `agent context` reports missing `ALTER ANY
+ROLE` when it can establish it. A dependent permission prevents revoke with
+Msg 4611 unless `--cascade` or `--grant-option-only` is appropriate.
 
 ## Recipes
 

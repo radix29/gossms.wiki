@@ -4,7 +4,7 @@
 # CLI — Output and exit codes
 
 What every command writes, where it writes it, and how to read it from a
-script. One contract for all 66 commands: the same envelope, the same six
+script. One contract for all 83 commands: the same envelope, the same six
 formats, the same limits, the same exit codes.
 
 ## Streams
@@ -13,12 +13,15 @@ formats, the same limits, the same exit codes.
   caller parses one stream. On an error, stderr also gets exactly one line,
   `gossms: <CODE>: <message>`, for a human scanning a terminal.
 - Output is UTF-8 **without a BOM**, `\n` line ends on every OS, independent
-  of the locale.
+  of the locale. (In Windows PowerShell / PowerShell 7, set
+  `[Console]::OutputEncoding = [Text.UTF8Encoding]::new()` before capturing
+  non-ASCII stdout into a variable.)
 - gosmo/go-mssqldb library logging is discarded unless `--verbose`, so nothing
   else ever appears on stderr.
 - With `-o csv`/`tsv` the rows are stdout and **everything else** (header
   block, messages, warnings, errors) is the text summary on stderr — even on
-  success. The exit code carries the status.
+  success. The stderr summary honours `--no-messages`. The exit code carries
+  the status.
 
 ## The envelope
 
@@ -34,7 +37,7 @@ STATUS: OK
 COMMAND: version
 DURATION_MS: 0
 
-VERSION: v0.2.0
+VERSION: v1.0.1
 COMMIT: 72a0e3c
 CLI_SCHEMA: 1.0
 ```
@@ -64,7 +67,12 @@ markers are fixed, so a caller can split the output:
   adds `SQL_ERROR_NUMBER:`, `SEVERITY:`, `STATE:`, `LINE:` and (inside a
   module) `PROCEDURE:`.
 - Every value is one line: line breaks and tabs become spaces, so no value can
-  forge a marker.
+  forge a marker. An empty value prints `KEY:` — no line ends in a space.
+- Control characters never reach the terminal as themselves: C0 controls, DEL,
+  the C1 range (except NEL) and bidi overrides (`U+202A–U+202E`,
+  `U+2066–U+2069`) print as their JSON escape (`\u001b`, `\u202e`) in `text`
+  and `markdown`. `json` and `jsonl` escape DEL, the C1 range (including NEL)
+  and bidi overrides the same way always; the decoded value is unchanged.
 
 A real classified script (this output is `gossms query classify` live):
 
@@ -101,7 +109,7 @@ The same envelope, indented, one trailing newline:
   "rowsAffected": null,
   "outFile": null,
   "data": {
-    "version": "v0.2.0",
+    "version": "v1.0.1",
     "commit": "72a0e3c",
     "cliSchema": "1.0"
   },
@@ -124,11 +132,13 @@ The same envelope, indented, one trailing newline:
   "rowsAffected"}`. `rowCount` is the rows in this output, `totalRowCount`
   what the server returned; `truncatedBy` is `max-rows` or `max-output-bytes`,
   `null` when whole.
-- **A cell is typed by its column's SQL type**: `int`, `bigint`, `real`,
-  `float` a number; `bit` `true`/`false`; NULL `null`; everything else —
-  `decimal`, `numeric` and `money` included, which most JSON parsers would
-  round as a float — the grid's text as a **string**. A column of type `json`
-  (`xevent capture`'s `data` under `-o jsonl`) holds a real JSON document.
+- **A cell is typed by its column's SQL type**: `int`, `bigint`, `smallint`,
+  `tinyint`, `real`, `float` a number (an integer beyond ±2^53−1 is a string, as
+  a JSON parser would round it); `bit` `true`/`false`; NULL `null`; everything
+  else — `decimal`, `numeric` and `money` included, which most JSON parsers
+  would round as a float — the grid's text as a **string**. A column of type
+  `json` (`xevent capture`'s `data` under `-o jsonl`) holds a real JSON
+  document.
 - `schemaVersion` changes only when the structure breaks compatibility, so a
   parser written today keeps working across releases.
 
@@ -155,14 +165,23 @@ large results and streaming:
 Rows only on stdout, written by the TUI's Results To File writer: RFC 4180,
 NULL an **empty field**, the empty string `""` — the same bytes for the same
 rows as the TUI produces. TSV is the same with a tab, quoting a field that
-holds a tab, quote or line break. Cells are never clipped. Everything else
-goes to stderr as the text summary.
+holds a tab, quote or line break. Cells are never clipped. Stdout on a terminal
+spells control characters out as in `text`, while `--out-file` and a pipe keep
+every byte. Everything else goes to stderr as the text summary (honouring
+`--no-messages`).
+
+Pass `--csv-neutralize-formulas` (off by default) to prefix `'` to text cells
+(headers included) starting with `=`, `+`, `-`, `@`, a tab, or a carriage
+return so spreadsheets do not execute them as formulas; numeric columns are
+exempt. Keep it off when exporting for `data import` round-trips.
 
 ### `markdown`
 
-The text envelope with each set as a GitHub table: `|` and `\` escaped, line
-breaks as `<br>`. `--no-headers` does not apply (a GitHub table needs its
-header row).
+The text envelope with each set as a GitHub table: `|` and `\` escaped, `&`, `<`
+and `>` as HTML entities, line breaks as `<br>`, and inline Markdown characters
+(`` ` `` `*` `_` `[` `]` `!` `~`) backslash-escaped so cell values cannot render
+as links, images, emphasis or HTML. `--no-headers` does not apply (a GitHub
+table needs its header row).
 
 ## Output limits
 
@@ -172,7 +191,7 @@ whole script runs whatever the output shows, and `totalRowCount` stays exact.
 | Limit | Behaviour |
 |---|---|
 | `--max-rows n` (default 200) | Keeps each set's first `n` rows on stdout, counts the rest, adds `NOTE: Output truncated by --max-rows 200. Use --max-rows 0 or --out-file to get all rows.` The kept rows are held in memory, so `0` on a large result holds every row — prefer `--out-file` or `-o jsonl` |
-| `--max-col-width n` (default 256) | Cuts a cell to n code points and marks the rest: `…[+12,345 chars]`. Text, markdown, json and jsonl only; csv, tsv and `--out-file` are lossless. A typed number or bit is never cut |
+| `--max-col-width n` (default 256) | Cuts a cell to n code points and marks the rest: `…[+12,345 chars]`, only when that saves more characters than the marker adds (up to ~`n + 12` chars kept whole). Text, markdown, json and jsonl only; csv, tsv and `--out-file` are lossless. A typed number or bit is never cut |
 | `--max-output-bytes n` (default 1048576) | Caps stdout by dropping **whole trailing rows** (the last set's first), so JSON is never cut inside a value. `jsonl` stops writing rows at the cap; its `_summary` line is exempt |
 
 `--quiet` leaves the text header block out (a JSON envelope is always whole);
@@ -256,4 +275,4 @@ status=$(jq -r .status smoke.json)
 |---|---|
 | Formats' safety rules and the `--allow` ladder | [Safety and audit](https://github.com/radix29/gossms/wiki/CLI-Safety-and-Audit) |
 | Envelope-adjacent machine docs for agents | [AI agents](https://github.com/radix29/gossms/wiki/CLI-AI-Agents) |
-| The commands by area | [Databases](https://github.com/radix29/gossms/wiki/CLI-Databases) · [Server](https://github.com/radix29/gossms/wiki/CLI-Server) · [Objects and scripting](https://github.com/radix29/gossms/wiki/CLI-Objects-and-Scripting) · [Query and plans](https://github.com/radix29/gossms/wiki/CLI-Query-and-Plans) · [Data](https://github.com/radix29/gossms/wiki/CLI-Data) · [Monitoring](https://github.com/radix29/gossms/wiki/CLI-Monitoring) · [Security](https://github.com/radix29/gossms/wiki/CLI-Security) |
+| The commands by area | [Databases](https://github.com/radix29/gossms/wiki/CLI-Databases) · [Server](https://github.com/radix29/gossms/wiki/CLI-Server) · [Objects and scripting](https://github.com/radix29/gossms/wiki/CLI-Objects-and-Scripting) · [Query and plans](https://github.com/radix29/gossms/wiki/CLI-Query-and-Plans) · [Data](https://github.com/radix29/gossms/wiki/CLI-Data) · [Monitoring](https://github.com/radix29/gossms/wiki/CLI-Monitoring) · [Security](https://github.com/radix29/gossms/wiki/CLI-Security) · [Jobs and maintenance](https://github.com/radix29/gossms/wiki/CLI-Jobs-and-Maintenance) |

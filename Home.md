@@ -16,14 +16,15 @@ Welcome to the goSSMS wiki!
 A terminal-based SQL Server Management Studio for Linux, macOS, and Windows.
 One executable — no GUI, no installer, no SQL client tools or drivers required.
 
-Current release: **v0.1.1**. See
+Current release: **v1.0.1**. See
 [RELEASE.md](https://github.com/radix29/gossms/blob/main/RELEASE.md) for what
 changed and
 [CHANGELOG.md](https://github.com/radix29/gossms/blob/main/CHANGELOG.md) for
-the detail behind it. Supported servers: **SQL Server 2016 SP1 and later**, on
-Windows and Linux, and **Azure SQL Managed Instance**. Features unavailable on
-the connected version or engine edition are hidden or greyed with the reason,
-not left to fail at the server.
+the detail behind it. Supported servers: **SQL Server 2016 SP1 and later** on
+Windows and Linux, **Azure SQL Managed Instance**, **Azure SQL Database**, and
+**Microsoft Fabric Data Warehouse**. Features unavailable on the connected
+version or engine edition are hidden or greyed with the reason, not left to fail
+at the server.
 
 **Two interfaces, one executable.** Run `gossms` with no argument and you get
 the interactive **TUI**; give it any argument and you get the **command line**
@@ -36,15 +37,19 @@ Bugs and feature requests: [issues](https://github.com/radix29/gossms/issues).
 ## Install
 
 ```bash
-brew install radix29/tap/gossms          # macOS and Linux
+brew install radix29/tap/gossms                  # macOS and Linux
+winget install 9N8KB271SVXK --source msstore     # Windows (Microsoft Store)
 ```
 
 Debian, Ubuntu and derivatives install from the APT repository at
 [radix29.github.io/apt](https://radix29.github.io/apt); single-file binaries
 for Windows (amd64 and arm64), Linux (amd64 and arm64) and macOS (Apple
 silicon and Intel) are on the
-[releases page](https://github.com/radix29/gossms/releases/latest). The full
-instructions, including what to expect on first run, are in
+[releases page](https://github.com/radix29/gossms/releases/latest). On Windows,
+use [Windows Terminal](https://aka.ms/terminal) (`conhost.exe` shows visual
+artifacts). You can also launch the TUI directly on a script with
+`gossms script.sql`. The full instructions, including what to expect on first
+run, are in
 [README.md](https://github.com/radix29/gossms/blob/main/README.md#installation).
 
 ## The two topics
@@ -68,7 +73,7 @@ for the pages:
 | [Object Explorer](https://github.com/radix29/gossms/wiki/Object-Explorer) · [Scripting](https://github.com/radix29/gossms/wiki/Scripting) · [Query Editor](https://github.com/radix29/gossms/wiki/Query-Editor) | Browsing, Script As, executing and results |
 | [Security](https://github.com/radix29/gossms/wiki/Security) · [Encryption and keys](https://github.com/radix29/gossms/wiki/Encryption-and-Keys) · [Server and database properties](https://github.com/radix29/gossms/wiki/Server-and-Database-Properties) · [Database tasks](https://github.com/radix29/gossms/wiki/Database-Tasks) · [Backup and Restore](https://github.com/radix29/gossms/wiki/Backup-and-Restore) · [SQL Server Agent](https://github.com/radix29/gossms/wiki/SQL-Server-Agent) | Management dialogs, and the operations that only ever script |
 | [Execution plans](https://github.com/radix29/gossms/wiki/Execution-Plans) · [Query Store](https://github.com/radix29/gossms/wiki/Query-Store) · [Activity Monitor](https://github.com/radix29/gossms/wiki/Activity-Monitor) · [Log File Viewer](https://github.com/radix29/gossms/wiki/Log-File-Viewer) · [Replication](https://github.com/radix29/gossms/wiki/Replication) | Diagnosing and tuning |
-| [Always On](https://github.com/radix29/gossms/wiki/Always-On) · [Service Broker](https://github.com/radix29/gossms/wiki/Service-Broker) · [Extended Events](https://github.com/radix29/gossms/wiki/Extended-Events) · [Full-Text Search](https://github.com/radix29/gossms/wiki/Full-Text-Search) · [Resource Governor](https://github.com/radix29/gossms/wiki/Resource-Governor) · [Database Mail](https://github.com/radix29/gossms/wiki/Database-Mail) · [Azure SQL Managed Instance](https://github.com/radix29/gossms/wiki/Azure-SQL-Managed-Instance) | Server features, monitored — and partly editable |
+| [Always On](https://github.com/radix29/gossms/wiki/Always-On) · [Service Broker](https://github.com/radix29/gossms/wiki/Service-Broker) · [Extended Events](https://github.com/radix29/gossms/wiki/Extended-Events) · [Full-Text Search](https://github.com/radix29/gossms/wiki/Full-Text-Search) · [Resource Governor](https://github.com/radix29/gossms/wiki/Resource-Governor) · [Database Mail](https://github.com/radix29/gossms/wiki/Database-Mail) · [Azure SQL Managed Instance](https://github.com/radix29/gossms/wiki/Azure-SQL-Managed-Instance) · [Fabric Data Warehouse](https://github.com/radix29/gossms/wiki/Fabric-Data-Warehouse) | Server features, monitored — and partly editable — plus platform specifics |
 
 ### [CLI](https://github.com/radix29/gossms/wiki/Command-Line)
 
@@ -87,7 +92,8 @@ scripts, pipelines, and AI agents; safe by default and auditable above a read.
 | [Query and plans](https://github.com/radix29/gossms/wiki/CLI-Query-and-Plans) | `query` + `plan` — run/parse/classify T-SQL, parameters, transactions, estimated/actual/cached plans |
 | [Data](https://github.com/radix29/gossms/wiki/CLI-Data) | `data` — top, sample, count, profile, export, bulk import |
 | [Monitoring and Extended Events](https://github.com/radix29/gossms/wiki/CLI-Monitoring) | `monitor` + `xevent` — sessions, blocking, waits, top queries, Query Store, deadlocks, kill, capture |
-| [Security](https://github.com/radix29/gossms/wiki/CLI-Security) | `security` — logins, users, roles, members, effective permissions |
+| [Security](https://github.com/radix29/gossms/wiki/CLI-Security) | `security` — logins, users, roles, members, effective permissions, grant/deny/revoke, role membership |
+| [Jobs and maintenance](https://github.com/radix29/gossms/wiki/CLI-Jobs-and-Maintenance) | `job` + `maint` — Agent jobs, backups, backup history, restore, DBCC CHECKDB, index maintenance, statistics |
 | [Safety and audit](https://github.com/radix29/gossms/wiki/CLI-Safety-and-Audit) | Operation classes, `--allow` and the profile ceiling, the write layer, `--dry-run`/`--confirm`, `audit.jsonl` |
 
 ## Reading this wiki next to the app
@@ -106,12 +112,11 @@ picture is not. The captures live beside the wiki's source in the repository at
 a new one is a commit to that folder plus one line in the page that
 uses it.
 
-The command line landed after v0.1.1: the CLI pages describe **main**, and
-ship with the next release.
+## Contributors & License
 
-## License
+- [Jovan Popovic](https://www.linkedin.com/in/jovan-popovic/) — Microsoft Fabric Data Warehouse support
 
-goSSMS is © 2026 radix29 and licensed under
+goSSMS is © 2026 Radu Colceriu and licensed under
 [GPL-3.0-or-later](https://github.com/radix29/gossms/blob/main/LICENSE). The
 bundled [sp_WhoIsActive](https://github.com/amachanic/sp_whoisactive) is
 © 2007–2026 Adam Machanic and retains its own GPL-3.0 copyright.

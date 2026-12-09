@@ -25,6 +25,13 @@ Synapse, SQL Edge — because those share the refusals. Where the two differ, th
 the **engine edition** rather than "is Azure", which matters because an Azure edition's
 `VersionMajor` (12 on a Managed Instance) is not its feature level.
 
+Azure SQL Database is specifically recognised from `EngineEdition` (5), rather
+than its reported product string. Database-scoped engines do not offer Object
+Explorer's **Use Database** command: a query already lives in the database its
+connection selected. Fabric Data Warehouse is another independently detected
+edition with a purpose-built tree and Activity Monitor; see [Fabric Data
+Warehouse](https://github.com/radix29/gossms/wiki/Fabric-Data-Warehouse).
+
 ## What a Managed Instance keeps
 
 The folders that Azure SQL Database does not have are **there** on an MI, because the

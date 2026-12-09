@@ -107,14 +107,15 @@ What an agent should know **before it acts** through a profile:
 
 ```bash
 gossms agent context -p dev
-gossms agent context -p dev -o json
+gossms agent context -p dev --target-database AdventureWorks -o json
 ```
 
-A record — `serverName`, `productVersion`, `majorVersion`, `edition`, `login`,
-`isSysadmin`, `database`, `databaseRoles` (the fixed roles held there),
-`defaultAllow` (`read`), `maxAllow` (the ceiling `--allow` cannot pass;
-`admin` ad hoc), `maxAllowSource` (`profile` / `default` / ad hoc) — plus two
-named sets:
+A record — `profile`, `serverName`, `productVersion`, `majorVersion`, `edition`,
+`login`, `isSysadmin`, `database`, `databaseRoles` (the fixed roles held there),
+`targetDatabase` (`--target-database` in its catalog spelling, else the
+connection's database), `defaultAllow` (`read`), `maxAllow` (the ceiling
+`--allow` cannot pass; `admin` ad hoc), `maxAllowSource` (`profile` /
+`default` / `ad hoc`) — plus three named sets:
 
 - **`databases`**: `name`, `state`, `accessible` (HAS_DBACCESS: false for a
   database not ONLINE, whoever asks; NULL when the server does not say),
@@ -123,7 +124,11 @@ named sets:
   each permission a gossms command needs that the login is **known to lack**,
   what it breaks and how: a read that fails with exit 9, or columns that read
   NULL with a warning. An alternative grant counts (2022's VIEW SERVER
-  PERFORMANCE STATE stands for VIEW SERVER STATE); a permission the server
+  PERFORMANCE STATE stands for VIEW SERVER STATE; `CREATE DATABASE` in `master`
+  counts for `db create` / `maint restore`; `msdb` Agent roles count for `job`
+  commands; `securityadmin` or `sysadmin` counts for `server log` /
+  `traceflag`). The `db set`, `db scoped-config set`, `maint backup`, and
+  `maint checkdb` rows answer for `--target-database`. A permission the server
   does not answer for is left out rather than guessed.
 - **`profiles`**: the profiles saved on this machine — `name`, `server`,
   `database`, `max_allow`.

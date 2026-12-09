@@ -248,7 +248,9 @@ VIEW SERVER STATE there), `running`, `startup`, `started` (server local),
 started (NULL for a stopped one: it is the "widen the buffer" signal),
 `targets`, `events`, `file` (the event_file target's `.xel`). Engine-private
 sessions with no definition (`hkenginexesession`, `sp_server_diagnostics
-session`) are not listed. Needs VIEW SERVER STATE (exit 9).
+session`) are not listed. Server-scoped sessions need VIEW SERVER STATE (exit
+9); Azure SQL Database's database-scoped list does not require that
+server-level permission.
 
 ## xevent capture — a profiler for a minute
 

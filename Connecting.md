@@ -16,9 +16,15 @@ panes need, History is dropped rather than clipped.
 
 Recent connections are listed on the left; pick one to fill the form, or type a
 new server. **Up**/**Down** walks the list, **Enter** connects to the highlighted
-connection, and **Delete** — set apart at the left of the button row — removes a
-saved connection after confirming. **Reset** clears the form. **Esc** closes the
-dialog, and while a connection is in flight it cancels the attempt.
+connection, and **Delete** — at the left of the button row — removes a saved
+connection after confirming. **Profile...**, beside Delete, names the selected
+connection for the command line and sets its operation ceiling. **New** clears
+the form to defaults while keeping History intact. **Esc** closes the dialog,
+and while a connection is in flight it cancels the attempt.
+
+Launching goSSMS on a script file (`gossms script.sql`) opens that file in a
+query panel and shows the Connect dialog first; the panel waits disconnected
+until you connect.
 
 The 30 most recent connections are saved automatically, per
 [configuration file](https://github.com/radix29/gossms/wiki/Options-and-Terminal).
@@ -86,6 +92,22 @@ Strict (TDS 8.0) needs a real certificate: on a server with only the fallback
 certificate it fails the handshake, which is the server's configuration and not
 a defect in the client.
 
+## Connection profiles (`Profile...`)
+
+Click **Profile...** on a selected History row to turn a recent connection into a
+named [CLI profile](https://github.com/radix29/gossms/wiki/CLI-Getting-Started#profiles):
+
+- **Profile Name** — letters, digits, `-`, `_`, `.`, starting with a letter or
+  digit, at most 64 characters, unique ignoring case. Clearing it turns the entry
+  back into an ordinary recent connection.
+- **Allowed Operations** — the command-line ceiling (`read`, `write`, `ddl`,
+  or `admin`, the default). No CLI `--allow` flag can raise a call above this
+  ceiling.
+
+Named profiles are exempt from the 30-entry recent-connections trim and appear
+in Object Explorer as `Profile (server)`. Naming a connection never invalidates
+its saved password.
+
 ## The Connection String tab
 
 The same connection as a string, generated from the form rather than typed
@@ -99,7 +121,8 @@ Saved passwords are encrypted with AES-256-GCM using `gossms.key`, written
 beside the config file with the narrowest permissions the platform allows:
 
 - Linux/macOS: `~/.config/gossms/config.json` and `gossms.key`
-- Windows: `%APPDATA%\gossms\config.json` and `gossms.key`
+- Windows: `%APPDATA%\gossms\config.json` and `gossms.key` (Microsoft Store
+  build: `%LOCALAPPDATA%\Packages\radix29.goSSMS_<id>\LocalCache\Roaming\gossms\`)
 
 Deleting both resets them. Editing a saved connection's server, port, user,
 authentication or encryption settings by hand invalidates its stored password on

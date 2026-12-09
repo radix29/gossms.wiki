@@ -18,16 +18,26 @@ or quoted identifier means nothing:
 
 | Class | Examples | Needs |
 |---|---|---|
-| `read` | `SELECT`, `USE`, `SET` session options, `DECLARE`, `PRINT`, `EXECUTE AS`; catalog procedures on the read allow-list (`sp_help`, `sp_helptext`, `sp_spaceused`, `sp_who2`, …); `DBCC SHOW_STATISTICS`/`SQLPERF`/`OPENTRAN`/`INPUTBUFFER`/`TRACESTATUS`/`USEROPTIONS` | nothing — the default |
-| `write` | `INSERT`, `UPDATE`, `DELETE`, `MERGE`, transaction control; a procedure **not** on the read allow-list; dynamic SQL; `OPENQUERY`/`OPENROWSET` | `--allow write` |
-| `ddl` | `CREATE`/`ALTER`/`DROP` of objects, `TRUNCATE`, `SELECT … INTO`, `DISABLE`/`ENABLE TRIGGER`, `UPDATE STATISTICS` | `--allow ddl` |
-| `admin` | `ALTER DATABASE`, `ALTER SERVER`, logins/users/roles/keys/certificates, `GRANT`/`DENY`/`REVOKE`, `BACKUP`, `RESTORE`, `KILL`, `SHUTDOWN`, `RECONFIGURE`, `sp_configure`, `xp_` and msdb procedures off the read list, `DBCC` off the read list | `--allow admin` |
+| `read` | `SELECT`, `USE`, `SET` session options, `DECLARE`, `PRINT`, `RAISERROR` without `WITH LOG`, `EXECUTE AS`; read-list procedures such as `sp_help`, `sp_helptext`, `sp_spaceused`, and `sp_who2`; `DBCC SHOW_STATISTICS`/`SQLPERF`/`OPENTRAN`/`INPUTBUFFER`/`TRACESTATUS`/`USEROPTIONS` | nothing — the default |
+| `write` | `INSERT`, `UPDATE`, `DELETE`, `MERGE`, transaction control; Service Broker `SEND`/`RECEIVE`/conversation operations; `WRITETEXT`/`UPDATETEXT`; `NEXT VALUE FOR` even in a SELECT; Fabric/Synapse `COPY INTO`; a procedure **not** on the read allow-list; dynamic SQL; `OPENQUERY`/`OPENROWSET` | `--allow write` |
+| `ddl` | `CREATE`/`ALTER`/`DROP` of objects, `TRUNCATE`, `SELECT … INTO`, table/database-trigger enablement, `UPDATE STATISTICS`, `ADD`/`DROP SENSITIVITY CLASSIFICATION`, and DDL system procedures such as `sp_updatestats`, `sp_rename`, `sp_refreshview`, `sp_recompile`, `sp_settriggerorder`, and the plan-guide procedures | `--allow ddl` |
+| `admin` | `ALTER DATABASE`, `ALTER SERVER`, server triggers, logins/users/roles/keys/certificates, `GRANT`/`DENY`/`REVOKE`, `BACKUP`, `RESTORE`, `KILL`, `SHUTDOWN`, `RECONFIGURE`, `sp_configure`, `RAISERROR … WITH LOG`, `xp_`, msdb procedures, and `DBCC` outside the read list | `--allow admin` |
 
 **It fails closed**: an unrecognised statement, dynamic SQL and a procedure off
 the read list are `write` at least, and a class keyword *anywhere* in a
 statement raises it — a `SELECT 1` followed by `DISABLE TRIGGER` on the next
 line (which the splitter merges) is `ddl`; so is a merged `UPDATE STATISTICS`,
 never `UPDATE`'s `write`.
+
+Procedure qualification is part of the safety decision. An Agent read such as
+`sp_help_job` is only a read when explicitly qualified as `msdb.dbo` (or
+`msdb..`); otherwise it might be an application procedure. Conversely, every
+msdb procedure other than that narrow Agent read allow-list is `admin`, under
+any qualification. An `xp_` procedure is read only in its accepted system
+qualification; a same-named application procedure is write. `sp_spaceused
+@updateusage` becomes `admin` unless its value is literally `false`, because
+it runs DBCC UPDATEUSAGE. `sp_rename` of a database and
+`sp_settriggerorder` on a `SERVER` trigger are admin rather than DDL.
 
 `gossms query classify --file fix.sql` prints each statement's class and why,
 without connecting (see
@@ -87,6 +97,11 @@ The commands that change the server through gosmo share one implementation:
 | `db scoped-config set` | `admin` |
 | `monitor kill` | `admin` |
 | `xevent capture` | `admin` (it creates a server object) |
+| `security grant` / `deny` / `revoke` | `admin` |
+| `security role add-member` / `remove-member` | `admin` |
+| `job start` / `stop` | `admin` |
+| `maint backup` / `restore` / `checkdb` | `admin` |
+| `maint index-rebuild` / `update-stats` | `ddl` |
 | `data import` | `write` — `ddl` with `--truncate-first` |
 
 Their shared contract:
@@ -126,6 +141,7 @@ They lift **gossms's own** checks — never the server's:
 | `--accept-risk` | `server config set/reset` | A value blocked as risky: memory above physical, max below min, MAXDOP above the CPUs (it fails closed when the figure is unreadable — blocked then too) |
 | `--override` | `server config set/reset` | `RECONFIGURE WITH OVERRIDE` (e.g. `recovery interval (min)` above 60) |
 | `--confirm <name>` | `db set` (with `--rollback-immediate`), `data import` (with `--truncate-first`), `db drop` and `monitor kill` (always) | Nothing — its absence blocks. The name/spid must match **exactly as given** (`087` is not `87`), or `BLOCKED` exit 7 before connecting. `--close-connections` does not stand in for `db drop`'s |
+| `--confirm <database>` | `maint backup --init`; `maint restore` over an existing database | Permits media overwrite or database overwrite only when the destination database name matches exactly. Restore does not need it for `--verify-only` or a differential/log restore into a RESTORING database; `--close-connections` is not a substitute. |
 | `--force` | Global, one meaning | Replace an existing file the command writes: `--out-file`, `--plan-file`, `--script-file`, the `.xdl` files |
 
 The designed workflow for any change (agent guide rule 3):
@@ -167,8 +183,12 @@ field turns it off.
   `sha256:<hex>`; `sqlSha256` is the hash of the script **as read** (the file's
   text for `--file`, whose path is recorded as given). A password never
   reaches the command line, so it never reaches the log.
-- Lines are appended under the file's lock, so concurrent calls never
-  interleave. The log is never rotated or trimmed by gossms.
+- Lines are appended under the config file's lock, so concurrent calls never
+  interleave. At 10 MiB, the line that would exceed the limit first rotates
+  `audit.jsonl` to `audit.jsonl.1`, replacing the single previous generation,
+  then starts a new log. The same lock means no line is split or lost across
+  the rotation; a rename failure leaves the line unwritten and surfaces as an
+  audit warning.
 - **A change the log cannot record is not made.** Before a call above `read`
   connects — after its `--allow` check, **its dry run included** — the log is
   opened for appending; if that fails, the call is refused `GENERAL_ERROR`

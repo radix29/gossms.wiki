@@ -30,6 +30,7 @@
   - [Resource Governor](https://github.com/radix29/gossms/wiki/Resource-Governor)
   - [Database Mail](https://github.com/radix29/gossms/wiki/Database-Mail)
   - [Azure SQL Managed Instance](https://github.com/radix29/gossms/wiki/Azure-SQL-Managed-Instance)
+  - [Fabric Data Warehouse](https://github.com/radix29/gossms/wiki/Fabric-Data-Warehouse)
 
 ### [CLI](https://github.com/radix29/gossms/wiki/Command-Line)
 
@@ -46,3 +47,4 @@
   - [Data](https://github.com/radix29/gossms/wiki/CLI-Data)
   - [Monitoring and Extended Events](https://github.com/radix29/gossms/wiki/CLI-Monitoring)
   - [Security](https://github.com/radix29/gossms/wiki/CLI-Security)
+  - [Jobs and maintenance](https://github.com/radix29/gossms/wiki/CLI-Jobs-and-Maintenance)

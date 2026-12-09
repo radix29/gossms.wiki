@@ -25,11 +25,11 @@ bindings that are.
 | **F10** | Activate the menu bar — then `Left/Right` switch menus, `Up/Down` select, `Enter` activates, `Esc`/`F10` closes |
 | **Ctrl+Q** | Quit |
 | **F9** / **Ctrl+Shift+O** | Connect to server (`Ctrl+Shift+O` on terminals that encode it distinctly) |
-| **Ctrl+O** | Open a `.sql` file as a new query, or a `.sqlplan` as a plan |
+| **Ctrl+O** | Open a `.sql` file as a new query, a `.sqlplan` as a plan, or a picture file in the Picture Viewer |
 | **Ctrl+N** | New query panel |
 | **Ctrl+W** | Close current query |
-| **Ctrl+S** | Save query (a plan panel saves its `.sqlplan`) |
-| **Ctrl+C / X / V** | Copy / cut / paste (editor and dialog fields) |
+| **Ctrl+S** | Save query (a plan panel saves its `.sqlplan`; a picture tab saves the original image bytes) |
+| **Ctrl+C / X / V** | Copy / cut / paste (editor and dialog fields); right-click any text field for Cut/Copy/Paste/Select All (Copy/Select All on read-only text) |
 | **Ctrl+Space** | Open the context menu — the keyboard right-click |
 | **Alt+P** | XEvent Profiler: start the Standard trace and watch it (Tools ▸ XEvent Profiler also has TSQL) |
 | **Click the status bar** | Show the message history |
@@ -40,12 +40,17 @@ bindings that are.
 |---|---|
 | Arrow keys | Navigate the tree |
 | **Enter** / **+** | Expand node |
-| **-** / **Backspace** | Collapse |
+| **−** | Collapse node |
+| **Left** / **Backspace** | Collapse node; if already collapsed, go to parent |
 | **F5** | Refresh node |
+| **Alt+G** | Group by Schema on/off (`View` menu or title bar button) |
+| **View ▸ Object Explorer** / `[x]` | Show and focus Object Explorer, or hide it via `[x]` on its top-right border |
 | Right-click | Context menu — also **Shift+F10**, the **Menu** key, **Ctrl+Space** |
 | **Ctrl+Left** / **Ctrl+Right** | Shrink / grow the explorer |
-| **Ctrl+Space** on a node | The same menu a right-click would open at it |
 | Drag a node into an editor | Inserts its qualified name (see [Object Explorer](https://github.com/radix29/gossms/wiki/Object-Explorer)) |
+| Details pane: **Enter** / double-click | Open the selected child or folder (Show Value on property/history rows; openable leaves run their tree action) |
+| Details pane: **Alt+Up** / **Alt+Down** | Scroll the Table Details summary without moving its grid |
+| Details pane: `/..` parent row | In `mc - retro`: **Up** from the first row focuses `/..` then **Enter** navigates up (**Down** returns to first row; double-click `/..` also goes up) |
 | Details pane: click a column header | Sort the folder's grid by that column; click again to reverse — blanks and `…` last either way |
 | Details pane: **Ctrl+Space** on a cell | **Sort Ascending** / **Sort Descending** for its column, among the cell's menu items |
 
@@ -60,8 +65,8 @@ bindings that are.
 | **Ctrl+PgUp** / **Ctrl+PgDn** | Previous / next result tab (grids and Messages) |
 | **Enter** or double-click on an error in Messages | Go to its line |
 | **Alt+Z** | Word wrap on/off (display only) |
-| **Alt+Shift+F** / **Alt+F** | Format Document (SQL, JSON, XML): the selection's lines, or the whole text — one **Ctrl+Z** undoes it |
-| **Ctrl+F** / **F3** / **Shift+F3** | Find, find next, find previous (Edit ▸ Replace… to replace) |
+| **Alt+Shift+F** / **Alt+F** | Format Document (SQL, JSON, XML): the selection's lines, or the whole text — one **Ctrl+Z** undoes it. SQL uses the default style (`Standard` or `Lowercase`); **Edit ▸ Format Document** picks one per run |
+| **Ctrl+F** / **F3** / **Shift+F3** / **Ctrl+F3** | Find, find next, find previous, find word at cursor (**Edit ▸ Replace…** to replace) |
 | **Ctrl+D** / **Ctrl+L** | Duplicate line / delete line |
 | **Ctrl+Shift+U** / **Ctrl+U** | Uppercase / lowercase the selection |
 | **Ctrl+/** | Comment / uncomment |
@@ -77,7 +82,7 @@ bindings that are.
 | *(as you type)* | Suggests schemas/tables/views/columns, including `sys.` — the list opens once a word **starts** (a letter or `[`); a space, a `.` or a digit never opens it |
 | **Ctrl+Space** | Open or force suggestions: auto-completes a started word that has one match; with nothing typed, always shows the list |
 | *(filtering)* | Matches anywhere in a name, names *starting* with it first; a list of only mid-name matches opens **unselected**, because the first row may not be the one you meant — `Down` picks |
-| **Tab** / **Enter** | Accept the selected suggestion |
+| **Tab** / **Enter** | Accept the selected suggestion (`Enter` breaks the line when nothing is typed yet or the name is already typed in full) |
 | **Up/Down**, **PgUp/PgDn** | Move the selection |
 | **Esc** | Dismiss — and it will not reopen for that word until you move on |
 | **Ctrl+R** | Refresh the cached table/column list for this database |
@@ -133,6 +138,7 @@ In a property page's grid the page's own keys apply instead: see Properties dial
 | | |
 |---|---|
 | **1 / 2 / 3** | Plan graph / operator tree / raw XML |
+| **Left** / **Backspace** | Operator tree: collapse; if already collapsed, go to parent |
 | **[** / **]** | Previous / next statement of the batch |
 | **m** | Missing-index details, when the banner is showing |
 | **/**, **n** / **N** | Search operators, next / previous match |
@@ -142,12 +148,29 @@ In a property page's grid the page's own keys apply instead: see Properties dial
 The graph and the tree are the **same selection seen twice**, and a right-click in either
 offers **Compare Showplan…** against a `.sqlplan` file or **Compare with ▸** another open plan.
 
+## Picture viewer
+
+**Show Value** on a binary result cell holding a PNG, JPEG, GIF, BMP, TIFF or WebP image (or **File ▸ Open** on an image file) opens it in its own tab:
+
+| | |
+|---|---|
+| **+** / **−** | Zoom in / out |
+| **0** or **f** | Fit the picture to the tab (also on resize) |
+| **1** | Actual size (one picture pixel per sub-cell) |
+| Arrows, **PgUp/PgDn**, **Home/End** | Pan a zoomed picture |
+| Drag, wheel | Pan (`Shift+Wheel` sideways); scrollbars drag too |
+| **m** | Toggle Sextant / ASCII art (ASCII is the fallback for fonts without `U+1FB00` sextant glyphs; remembered across pictures) |
+| **b** / **B** | Brighter / darker (`r` resets) |
+| **c** / **C** | More / less contrast (`r` resets) |
+| **Ctrl+S** | Save the picture's original bytes to a file |
+
 ## Query Store and plan compare
 
 | | |
 |---|---|
 | **Tab** | Walk the report grid → the plan grid → out of the panel (out means back to Object Explorer) |
 | **F5** | Re-read the report with the current metric, statistic and window |
+| **Enter** / double-click | Query Wait Statistics: drill into the category's queries (**Esc** / **Backspace** back to categories) |
 | **Ctrl+Up/Down** | Resize the panes — offered before the grid, which has its own `Ctrl+Arrow` use |
 | Toolbar | Metric, statistic, top-N, filters, **Force/Unforce Plan**, **Show Plan**, **Script**, **Track Query**, **Compare Plans**, **Plot History** — mouse-only, and a toolbar row too narrow puts them under **More** |
 | Grid keys | Arrows, `PgUp`/`PgDn`, `Home`/`End`, column panning, `Enter` for **Show Value** on a statement cell |
@@ -184,12 +207,17 @@ offers **Compare Showplan…** against a `.sqlplan` file or **Compare with ▸**
 | | |
 |---|---|
 | **Tab** / **Shift+Tab** | Cycle the tabs (`Ctrl+Tab` belongs to the app, so plain `Tab` is free here) |
-| **p** | Pause / resume the sampling feed (canvas tabs) |
-| **+** / **-** | Refresh faster / slower (canvas tabs) |
-| **r** | Refresh once (the Sessions and Block grids) |
+| **p** | Pause / resume the sampling feed (dashboards) |
+| **+** / **-** | Refresh faster / slower (dashboards) |
+| **r** | Refresh the active tab once, also while paused (or click **Refresh** in the panel header) |
+| **V** | Fabric Pool Activity: open the pool selector (`SELECT`, `NONSELECT`, others) |
+| **D** | Fabric: open the details dialog for the pinned chart values |
+| **S** | Sessions: show every sleeping session (off: only those with an open transaction) |
+| **A** | Sessions: add the `additional_info` column |
+| Right-click (Sessions, Block) | **Show Live Execution Plan**, **Kill Process** |
 | Arrows, **PgUp/PgDn**, **Home/End** | Scroll the canvas — a page of overlap on `PgUp`/`PgDn` |
 | Grid keys | On Sessions and Block the grid answers first, including its right-click menu |
-| Toolbar | Refresh, Pause/Resume, the wait-statistic category, auto-refresh rate — mouse-only |
+| Toolbar | Refresh, Pause/Resume, wait-statistic category, auto-refresh rate, Fabric history window & pool selector |
 
 ## Log Viewer
 
@@ -207,7 +235,7 @@ full text is below the grid. The log type, the file, **Search…**, **Recycle…
 | **Up/Down** | Pick a saved connection in History (fills the form) |
 | **Enter** | In History, connect to the highlighted connection |
 | **Ctrl+PgUp/PgDn** | Connection Properties / Connection String tab |
-| **Left/Right** | On the buttons, move along Delete, Reset, Connect, Cancel — Reset clears the form; Delete, set apart at the left, removes the highlighted saved connection after confirming |
+| **Left/Right** | On the buttons, move along **Delete**, **Profile...**, **New**, **Connect**, **Cancel** — **New** clears the form; **Delete** removes the highlighted saved connection after confirming; **Profile...** names it for the CLI and sets its operation ceiling |
 | **Esc** | Close; while connecting, cancel the attempt |
 
 ## Back Up / Restore Database
@@ -263,7 +291,8 @@ next.
 | | |
 |---|---|
 | Click | Select / focus |
-| Double-click | Open / expand |
+| Double-click | Open / expand; on a result cell, **Show Value**; on a Details row, navigate into that object (or **Show Value** when none) |
+| Row-number gutter | In query results, click a row number to select the whole row, or drag down the numbers for several rows. Right-click the top-left blank cell for **Copy All** and **Export Results** (CSV, TSV, JSON, XML) |
 | Right-click | Context menu |
 | **Ctrl+click** | Add / remove one grid row from the selection |
 | Click a column header | In Object Explorer Details and query results, sort by that column; click again to reverse. **Ctrl+Space** on a cell offers **Sort Ascending** and **Sort Descending** for its column |

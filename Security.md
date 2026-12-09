@@ -63,6 +63,10 @@ not support extended properties at all. There is no Effective Permissions tab
 either — SQL Server refuses to impersonate a role (`Msg 15406`), so the page's
 only possible content would be that error.
 
+**New Server Role** creates a user-defined server role, then opens the same
+Members and Securables workflow. Fixed server roles remain SQL Server-owned and
+cannot be created or renamed.
+
 ## Database users
 
 **Database User Properties** pages: General, Owned Schemas, Membership,
@@ -80,16 +84,23 @@ exists. `public` is never offered as a role to assign: membership is implicit an
 Membership is shown with what each fixed database role means — the SSMS
 descriptions — so the tickboxes are not a guess.
 
-## Database roles and schemas
+## Database roles, application roles, and schemas
 
 **Database Role Properties**: General, Members, Owned Schemas, Owned Roles,
 Securables and Extended Properties, all editable except a built-in role's name
 and owner. As with a server role there is no Effective Permissions tab, because
-SQL Server cannot impersonate a role (`Msg 15517`). Application roles are a
-separate principal type and are not covered.
+SQL Server cannot impersonate a role (`Msg 15517`). **New Database Role**
+creates a role with the corresponding membership, ownership, securables, and
+extended-property pages available immediately afterwards.
 
-A **Schema** page covers its owner and its contents; moving an object to another
-schema is on the object, in the tree.
+**Application Role Properties** covers the application-role principal in the
+same database permission and principal matrices, with **New Application Role**
+for creating one. As SQL Server cannot impersonate a role, application roles
+also have no Effective Permissions tab; their explicit securables and
+membership-related context stay visible instead.
+
+A **Schema** page covers its owner and its contents; **New Schema** creates one.
+Moving an object to another schema is on the object, in the tree.
 
 ## Permissions and securables
 

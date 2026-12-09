@@ -14,8 +14,6 @@ wiki expands it topic by topic below. The binary carries the same manual:
 `gossms agent guide` is generated from the live command tree, so it always
 describes the version you are running.
 
-*(The command line landed after v0.1.1 and ships with the next release.)*
-
 ## CLI documentation
 
 | Page | |
@@ -29,7 +27,8 @@ describes the version you are running.
 | [Query and plans](https://github.com/radix29/gossms/wiki/CLI-Query-and-Plans) | `query run/parse/classify`, parameters, transaction wrapping, and `plan estimated/actual/cached` |
 | [Data](https://github.com/radix29/gossms/wiki/CLI-Data) | `data top/sample/count/profile/export/import` — reading, profiling and bulk-moving rows |
 | [Monitoring](https://github.com/radix29/gossms/wiki/CLI-Monitoring) | `monitor sessions/blocking/waits/top-queries/querystore/deadlocks/kill` and `xevent sessions/capture` |
-| [Security](https://github.com/radix29/gossms/wiki/CLI-Security) | `security logins/users/roles/role-members/permissions` |
+| [Security](https://github.com/radix29/gossms/wiki/CLI-Security) | `security logins/users/roles/role-members/permissions/grant/deny/revoke` and `security role add-member/remove-member` |
+| [Jobs and maintenance](https://github.com/radix29/gossms/wiki/CLI-Jobs-and-Maintenance) | `job list/show/history/start/stop` and `maint backup/backup-history/restore/checkdb/index-fragmentation/index-rebuild/update-stats` |
 | [Safety and audit](https://github.com/radix29/gossms/wiki/CLI-Safety-and-Audit) | The operation classes, `--allow` and the profile ceiling, the write layer, `--dry-run`/`--confirm`, and the audit log |
 
 ## The two modes
@@ -37,15 +36,16 @@ describes the version you are running.
 | Invocation | Behaviour |
 |---|---|
 | `gossms` (no argument at all) | Starts the interactive **TUI** — but only with both stdin and stdout on a terminal. Piped or redirected, it exits `1` at once with a line pointing at `gossms agent guide` |
-| `gossms --version` / `-v` | The version block, byte-identical to every earlier release; extra arguments are ignored |
+| `gossms --version` / `-version` / `-v` | The version block, byte-identical to every earlier release; extra arguments are ignored |
+| `gossms <file>.sql` (one argument, an existing regular file, extension in any case) | Starts the interactive **TUI** with the file open in a query panel (under the same terminal check), waiting disconnected for the Connect dialog |
 | `gossms <anything else>` | The **command line**. The TUI is never started, its log file is never opened, the terminal is never put in raw mode |
 
-The rule: **no argument means the UI, any argument means the command line.**
+The rule: **no argument means the UI, any argument means the command line** (apart from `--version`/`-v` and a lone `.sql` file).
 
 ## A two-minute tour
 
 ```bash
-gossms version                      # the CLI answers at all? (exit 2 until it ships)
+gossms version                      # check the CLI and schema version
 gossms help                         # the command groups, their commands, one line each
 gossms help db                       # one group's commands
 gossms help query run                # one command: usage, every option, examples
@@ -84,7 +84,8 @@ did-you-mean. Every refusal is `USAGE_ERROR`, exit `2`. Full details:
 | `--max-col-width <n>` | Characters kept per cell (default 256; `0` keeps all) |
 | `--max-output-bytes <n>` | Cap on stdout (default 1048576; `0` is no cap) |
 | `--null-text <text>` | How text and markdown show NULL (default `NULL`) |
-| `--no-headers` / `--no-messages` | Leave out column headers / PRINT messages |
+| `--no-headers` / `--no-messages` | Leave out column headers (text, csv, tsv) / PRINT messages |
+| `--csv-neutralize-formulas` | Prefix `'` to text cells starting with `=`, `+`, `-`, `@`, tab or CR in CSV/TSV |
 | `--out-file <path>` | Write every row, uncapped, to a file; stdout gets the summary |
 | `--force` | Replace an existing `--out-file`, `--plan-file`, `--script-file` or `.xdl` file |
 
@@ -115,7 +116,7 @@ the next step.
 
 ## The command groups
 
-66 commands in 12 groups. Every command that connects takes the
+83 commands in 14 command groups (plus `version` and `help`). Every command that connects takes the
 [connection options](https://github.com/radix29/gossms/wiki/CLI-Getting-Started#connecting);
 pages carry each command's full contract.
 
@@ -133,7 +134,9 @@ pages carry each command's full contract.
 | `data` | `top` `sample` `count` `profile` `export` `import` | [Data](https://github.com/radix29/gossms/wiki/CLI-Data) |
 | `monitor` | `sessions` `blocking` `waits` `top-queries` `querystore` `deadlocks` `kill` | [Monitoring](https://github.com/radix29/gossms/wiki/CLI-Monitoring) |
 | `xevent` | `sessions` · `capture` | [Monitoring](https://github.com/radix29/gossms/wiki/CLI-Monitoring) |
-| `security` | `logins list` `users list` `roles list` `role-members` `permissions` | [Security](https://github.com/radix29/gossms/wiki/CLI-Security) |
+| `security` | `logins list` `users list` `roles list` `role-members` `permissions` `grant` `deny` `revoke` `role add-member/remove-member` | [Security](https://github.com/radix29/gossms/wiki/CLI-Security) |
+| `job` | `list` `show` `history` `start` `stop` | [Jobs and maintenance](https://github.com/radix29/gossms/wiki/CLI-Jobs-and-Maintenance) |
+| `maint` | `backup` `backup-history` `restore` `checkdb` `index-fragmentation` `index-rebuild` `update-stats` | [Jobs and maintenance](https://github.com/radix29/gossms/wiki/CLI-Jobs-and-Maintenance) |
 
 ## Code
 

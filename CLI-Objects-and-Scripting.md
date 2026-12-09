@@ -178,18 +178,30 @@ gossms script object -p dev dbo.uspGetBillOfMaterials --as alter -o json
 gossms script object -p dev Sales.vSalesPerson --as drop-and-create --script-file vSalesPerson.sql
 gossms script db -p dev Sales
 gossms script db -p dev Sales --as drop-and-create --script-file Sales.sql
+gossms script db -p dev Sales --objects --include-permissions --script-file SalesObjects.sql
 ```
 
 The text is the same Object Explorer's **Script <Object> as ▸ <verb> ▸
-File...** writes — the same table and gosmo's script options (headers,
-schema-qualified names, `IF NOT EXISTS` guards, `ANSI_PADDING`, extended
-properties) — so TUI and CLI produce the same bytes. **Nothing is run**; both
-are class `read`. The object's script opens with `USE [database]`; a
-database's own script runs in master and has none. In text the script prints
-under `=== SCRIPT (n lines) ===`; `--script-file <path>` writes it (UTF-8,
-LF, replaced atomically; an existing file needs `--force`; nothing is written
-when the script fails). `--script-file` is for scripts — `--out-file` is for
-rows.
+File...** (and **Generate Scripts...** on a database) writes — the same table
+(`internal/scripting`) and gosmo's script options (headers, schema-qualified
+names, `IF NOT EXISTS` guards, `ANSI_PADDING`, extended properties) — so TUI
+and CLI produce the same bytes. **Nothing is run**; both are class `read`. The
+object's script opens with `USE [database]`; a database's own script runs in
+master and has none. In text the script prints under
+`=== SCRIPT (n lines) ===`; `--script-file <path>` writes it (UTF-8, LF,
+replaced atomically; an existing file needs `--force`; nothing is written when
+the script fails). `--script-file` is for scripts — `--out-file` is for rows.
+
+- **`script db --objects`**: scripts the database's user objects instead of its
+  own `CREATE` — schemas, rules and defaults (before types/tables bound to
+  them), types, sequences, tables (without foreign keys / edge constraints),
+  then functions, views, procedures and synonyms ordered by
+  `sys.sql_expression_dependencies`, then foreign keys, edge constraints and
+  DML triggers, and database triggers last.
+- **`--include-permissions`** (requires `--objects` with `--as create`): adds
+  the database owner, roles, users, memberships and every `GRANT`/`DENY`.
+  Encrypted modules or objects lacking `VIEW DEFINITION` become comments in the
+  script and are listed in `notes` and `warnings`.
 
 | `--as` | table/view | proc/function/trigger | sequence/synonym | db |
 |---|---|---|---|---|

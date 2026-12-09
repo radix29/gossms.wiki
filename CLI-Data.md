@@ -119,6 +119,14 @@ Results To File writes; `.jsonl` keeps types and tells NULL from empty string.
 The file is replaced only when the export succeeds (`--force` to replace an
 existing one; a failed export leaves it as it was).
 
+`--csv-neutralize-formulas` is a global output option and applies when this
+export writes CSV or TSV. Cells beginning with a spreadsheet formula marker
+(`=`, `+`, `-`, or `@`, after leading whitespace) are made inert for a
+spreadsheet import; it is intended for files crossing a trust boundary, not a
+lossless round-trip. It has no effect on JSONL. Import reads the bytes it is
+given, so a neutralized CSV/TSV imports the neutralized text; use JSONL when
+preserving values exactly matters.
+
 - **Object form**: `SELECT *` of it with `data top`'s `--columns`, `--where`,
   `--order-by` and no TOP.
 - **T-SQL form**: `--sql`/`--file`/`--sql-base64` (with `--param` as
@@ -166,9 +174,14 @@ unchecked constraints need it (Msg 1088, Msg 5304) — is exit 9.
   `load` / `skipped (…)`, then the defaulted ones.
 - **Conversion** is checked before anything is sent: range, precision and
   **scale** (more fractional digits than the column keeps is an error, not
-  rounding), length in the column's unit, `char` text encodable to the
-  database's code page. The first cell that fails is exit 2, `line n, column
-  [c]: …`. `sql_variant`, CLR types, `vector` and Always Encrypted columns are
+  rounding), length in the column's unit, and `char` text encodable to the
+  database's code page. Trailing zeroes do not consume scale: `12.5000` fits
+  `decimal(10,2)` and `10:00:00.1230000` fits `time(3)`. `smalldatetime`
+  rejects seconds; `datetime` milliseconds must be on SQL Server's 1/300 s
+  grid (the familiar 0/3/7 pattern). `char` is verified in the target
+  database's code page, so an unrepresentable character cannot become `?`.
+  The first cell that fails is exit 2, `line n, column [c]: …`.
+  `sql_variant`, CLR types, `vector` and Always Encrypted columns are
   `UNSUPPORTED` (exit 11) before loading. A one-column CSV writes a NULL as
   `""`, so it loads every `""` as an empty string, with a warning; `.jsonl`
   keeps them apart.

@@ -17,10 +17,11 @@ may and may not appear.
 |---|---|
 | `gossms` (no argument at all) | Starts the interactive TUI — but only with **both stdin and stdout on a terminal**. Otherwise it exits `1` at once, with one stderr line pointing at `gossms agent guide` |
 | `gossms --version` / `-version` / `-v` | The version block, byte-identical to every earlier release (the Homebrew install test matches it). Extra arguments are ignored |
+| `gossms <file>.sql` (one argument, an existing regular file, extension in any case) | Starts the interactive TUI with the file open in a query panel, under the same terminal check; waits disconnected for the Connect dialog. A missing file, a directory, or any further argument goes to the command line |
 | `gossms <anything else>` | The command line. The TUI is never started, its log file is never opened, the terminal is never put in raw mode |
 
 **No argument means the UI, any argument means the command line**; the version
-flags are the one exception, kept for compatibility. Without the terminal
+flags and a lone `.sql` file are the exceptions. Without the terminal
 check, a bare `gossms` with piped stdio would open `/dev/tty` and wait for keys
 no one sends — the check refuses that instead. On Windows the check is
 console-mode based: under mintty without ConPTY the stdio are pipes and the UI
@@ -28,12 +29,12 @@ is refused, which is also the case where keys could not have been read anyway.
 
 ```bash
 $ gossms --version
-gossms v0.2.0
+gossms v1.0.1
 Commit:   72a0e3c
-Built:    2026-11-01T09:00:00Z
+Built:    2026-12-08T09:00:00Z
 Platform: linux/amd64
 License:  GPL-3.0-or-later
-gosmo:    v0.1.1
+gosmo:    v0.6.0
 ```
 
 ## Syntax
@@ -111,9 +112,12 @@ gossms @release-check.args
   option and value, unless written `--name=value`.
 - Any other line is one token — command words go on separate lines, a value
   with spaces needs no quoting.
-- Blank lines are skipped; a BOM and CRLF line ends are tolerated.
+- Blank lines are skipped; a UTF-8, UTF-16 or UTF-32 byte-order mark and CRLF line ends are tolerated.
 - No recursion: `@x` inside a response file is a literal token. So is `@x`
   after `--`, and `@x` as the value of an option that takes one.
+
+In PowerShell, quote it (`gossms '@args.txt'`): a bare `@name` is PowerShell's
+splatting operator, a parse error before `gossms` runs.
 
 ### Errors
 
@@ -235,7 +239,7 @@ target **also on failure**, and the exit code says what failed:
 
 A command that connects — `agent context`, `agent guide` given a profile, the
 `db`, `server` and `object` commands, `query run/parse`, `plan`, `script`,
-`data`, `monitor`, `xevent`, `security` — takes these options on top of the
+`data`, `monitor`, `xevent`, `security`, `job` and `maint` — takes these options on top of the
 profile. Precedence: **command line > environment variable > profile >
 default**.
 
@@ -314,4 +318,4 @@ message text:
 | What the answer looks like, formats, limits, exit codes | [Output and exit codes](https://github.com/radix29/gossms/wiki/CLI-Output-and-Exit-Codes) |
 | Teaching an agent, `agent guide/schema/context` | [AI agents](https://github.com/radix29/gossms/wiki/CLI-AI-Agents) |
 | Why `UPDATE` exits 7 by default, and the write flags | [Safety and audit](https://github.com/radix29/gossms/wiki/CLI-Safety-and-Audit) |
-| The commands by area | [Databases](https://github.com/radix29/gossms/wiki/CLI-Databases) · [Server](https://github.com/radix29/gossms/wiki/CLI-Server) · [Objects and scripting](https://github.com/radix29/gossms/wiki/CLI-Objects-and-Scripting) · [Query and plans](https://github.com/radix29/gossms/wiki/CLI-Query-and-Plans) · [Data](https://github.com/radix29/gossms/wiki/CLI-Data) · [Monitoring](https://github.com/radix29/gossms/wiki/CLI-Monitoring) · [Security](https://github.com/radix29/gossms/wiki/CLI-Security) |
+| The commands by area | [Databases](https://github.com/radix29/gossms/wiki/CLI-Databases) · [Server](https://github.com/radix29/gossms/wiki/CLI-Server) · [Objects and scripting](https://github.com/radix29/gossms/wiki/CLI-Objects-and-Scripting) · [Query and plans](https://github.com/radix29/gossms/wiki/CLI-Query-and-Plans) · [Data](https://github.com/radix29/gossms/wiki/CLI-Data) · [Monitoring](https://github.com/radix29/gossms/wiki/CLI-Monitoring) · [Security](https://github.com/radix29/gossms/wiki/CLI-Security) · [Jobs and maintenance](https://github.com/radix29/gossms/wiki/CLI-Jobs-and-Maintenance) |

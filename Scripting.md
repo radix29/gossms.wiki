@@ -46,6 +46,20 @@ unexecuted in a query window. It is the read side of
 [Security](https://github.com/radix29/gossms/wiki/Security): the way to move a
 database's permission model to another instance, or to review it in a diff.
 
+## Generate Scripts...
+
+Right-click a database and choose **Generate Scripts...** to script its user
+objects as a set. The dialog orders objects by dependency, so a table or type
+is generated before objects which reference it. Choose whether to include
+permissions, then send the script to a new query window or a file.
+
+Generation runs as a **Background Task** with progress and Cancel rather than
+freezing the explorer. Cancelling stops the catalog read and opens no partial
+script; this feature only reads metadata and never applies anything to the
+server. For an automation-friendly equivalent, see `gossms script db
+--objects` and `--include-permissions` on [CLI Objects and
+Scripting](https://github.com/radix29/gossms/wiki/CLI-Objects-and-Scripting).
+
 ## Script Changes in a properties or New dialog
 
 Every write dialog — properties sheets, New Database, New Job, New Certificate,
